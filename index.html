@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Activo. — Mercado Americano para Portugueses</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#050505;--s1:#0c0c0c;--s2:#111;--s3:#161616;
+  --gr:#00ff94;--gr2:rgba(0,255,148,.1);--gr3:rgba(0,255,148,.2);
+  --rd:#ff4444;--yw:#f5c842;--bl:#4d9fff;--or:#ff8c42;
+  --w:#f0ede8;--w6:rgba(240,237,232,.6);--w3:rgba(240,237,232,.3);
+  --w1:rgba(240,237,232,.1);--w05:rgba(240,237,232,.05);--w02:rgba(240,237,232,.02);
+  --r:12px;--r2:16px;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--w);font-family:'Inter',sans-serif;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+::selection{background:var(--gr);color:#000;}
+
+/* ─ POP-UP ─ */
+.popup-overlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;}
+.popup-overlay.show{opacity:1;pointer-events:all;}
+.popup-box{background:var(--s1);border:1px solid var(--gr3);border-radius:20px;padding:2.5rem;max-width:460px;width:90%;position:relative;transform:translateY(20px);transition:transform .3s;}
+.popup-overlay.show .popup-box{transform:translateY(0);}
+.popup-close{position:absolute;top:14px;right:16px;font-size:20px;color:var(--w3);cursor:pointer;line-height:1;transition:color .15s;}
+.popup-close:hover{color:var(--w);}
+.popup-tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gr);font-weight:600;margin-bottom:.75rem;}
+.popup-title{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:.5rem;}
+.popup-title em{color:var(--gr);font-style:normal;}
+.popup-sub{font-size:13px;color:var(--w3);line-height:1.6;margin-bottom:1.5rem;}
+.popup-form{display:flex;flex-direction:column;gap:8px;}
+.popup-inp{background:var(--bg);border:1px solid var(--w05);border-radius:8px;padding:11px 14px;color:var(--w);font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .15s;}
+.popup-inp::placeholder{color:var(--w3);}
+.popup-inp:focus{border-color:var(--gr);}
+.popup-btn{background:var(--gr);color:#000;border:none;border-radius:8px;padding:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:opacity .15s;}
+.popup-btn:hover{opacity:.88;}
+.popup-note{font-size:11px;color:var(--w3);text-align:center;margin-top:6px;}
+.popup-benefits{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:1.25rem;}
+.pb-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--w6);}
+.pb-item::before{content:'✓';color:var(--gr);font-weight:700;flex-shrink:0;}
+
+/* ─ TICKER ─ */
+.ticker{position:fixed;top:0;left:0;right:0;z-index:500;height:28px;background:#000;border-bottom:1px solid var(--w02);overflow:hidden;display:flex;align-items:center;}
+.tk-inner{display:flex;white-space:nowrap;animation:tkroll 60s linear infinite;}
+.tk-inner:hover{animation-play-state:paused;}
+@keyframes tkroll{to{transform:translateX(-50%)}}
+.tki{display:inline-flex;align-items:center;gap:6px;padding:0 18px;height:28px;border-right:1px solid var(--w02);font-size:10px;letter-spacing:.03em;}
+.tki-n{color:var(--w3);}
+.tki-v{color:var(--w);font-weight:500;font-variant-numeric:tabular-nums;}
+.up{color:var(--gr);}
+.dn{color:var(--rd);}
+
+/* ─ NAV ─ */
+nav{position:fixed;top:28px;left:0;right:0;z-index:400;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;background:rgba(5,5,5,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--w02);}
+.logo{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;letter-spacing:-.03em;}
+.logo b{color:var(--gr);}
+.nav-links{display:flex;gap:1.5rem;}
+.nav-links a{font-size:12px;color:var(--w3);transition:color .15s;}
+.nav-links a:hover{color:var(--w);}
+.nav-btn{background:var(--gr);color:#000;font-size:12px;font-weight:600;padding:7px 18px;border-radius:6px;transition:opacity .15s;cursor:pointer;border:none;font-family:'Inter',sans-serif;}
+.nav-btn:hover{opacity:.85;}
+
+/* ─ LAYOUT ─ */
+.page{padding-top:80px;}
+.wrap{max-width:1280px;margin:0 auto;padding:0 2rem;}
+.sec{padding:0 0 2.5rem;}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;padding:2.5rem 0 1.5rem;border-bottom:1px solid var(--w02);margin-bottom:1.5rem;}
+.sh-tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gr);font-weight:600;margin-bottom:.4rem;}
+.sh-title{font-family:'Syne',sans-serif;font-size:clamp(22px,3vw,36px);font-weight:800;line-height:1.05;letter-spacing:-.03em;}
+.sh-title em{color:var(--gr);font-style:normal;}
+.sh-right{font-size:13px;color:var(--w3);max-width:300px;text-align:right;line-height:1.5;}
+
+/* ─ HERO ─ */
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:calc(100vh - 80px);border-bottom:1px solid var(--w02);}
+.hero-l{padding:3rem 2.5rem 3rem 0;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--w02);}
+.hero-r{padding:3rem 0 3rem 2.5rem;display:flex;flex-direction:column;gap:.75rem;}
+.h-pill{display:inline-flex;align-items:center;gap:6px;background:var(--gr2);border:1px solid var(--gr3);color:var(--gr);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:1.5rem;width:fit-content;}
+.h-dot{width:6px;height:6px;border-radius:50%;background:var(--gr);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-family:'Syne',sans-serif;font-size:clamp(36px,4.2vw,62px);font-weight:800;line-height:.97;letter-spacing:-.04em;margin-bottom:1.25rem;}
+h1 .gr{color:var(--gr);}
+h1 .out{color:transparent;-webkit-text-stroke:1.5px var(--gr);}
+.h-sub{font-size:15px;color:var(--w6);line-height:1.65;max-width:420px;font-weight:300;margin-bottom:2rem;}
+.h-btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:2.5rem;}
+.btn-g{background:var(--gr);color:#000;font-size:13px;font-weight:600;padding:11px 24px;border-radius:8px;display:inline-block;transition:all .15s;}
+.btn-g:hover{opacity:.88;transform:translateY(-1px);}
+.btn-o{border:1px solid var(--w1);color:var(--w);font-size:13px;padding:11px 24px;border-radius:8px;display:inline-block;transition:all .15s;}
+.btn-o:hover{border-color:var(--w3);transform:translateY(-1px);}
+.h-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r);}
+.h-stat{background:var(--s1);padding:.75rem 1rem;}
+.h-stat:first-child{border-radius:var(--r) 0 0 var(--r);}
+.h-stat:last-child{border-radius:0 var(--r) var(--r) 0;}
+.hsv{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--gr);line-height:1;}
+.hsl{font-size:10px;color:var(--w3);margin-top:3px;line-height:1.3;}
+
+/* market panel */
+.mkt-panel{background:var(--s1);border:1px solid var(--w05);border-radius:var(--r2);overflow:hidden;flex:1;}
+.mkt-head{display:flex;align-items:center;justify-content:space-between;padding:.6rem 1rem;border-bottom:1px solid var(--w02);}
+.mh-title{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--w3);}
+.mh-live{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--gr);font-weight:600;letter-spacing:.06em;}
+.mkt-tabs{display:flex;border-bottom:1px solid var(--w02);overflow-x:auto;}
+.mtab{flex:1;min-width:60px;padding:.5rem .4rem;font-size:11px;font-weight:500;text-align:center;cursor:pointer;color:var(--w3);border:none;background:none;font-family:'Inter',sans-serif;transition:all .15s;border-bottom:2px solid transparent;white-space:nowrap;}
+.mtab.on{color:var(--gr);border-bottom-color:var(--gr);}
+.mkt-body{padding:.75rem 1rem;}
+.mkt-info{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.5rem;}
+.mi-price{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;line-height:1;}
+.mi-name{font-size:10px;color:var(--w3);margin-top:2px;}
+.mi-chg{font-size:12px;font-weight:600;}
+canvas{display:block;width:100%;max-width:100%;}
+#heroChart{min-height:130px;height:130px;}
+#fullChart{min-height:220px;height:220px;}
+#simChart{min-height:160px;height:160px;}
+.mini-c canvas{height:28px;min-height:28px;}
+.mkt-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--w02);border-top:1px solid var(--w02);}
+.mm{background:var(--s1);padding:.5rem .75rem;cursor:pointer;transition:background .15s;}
+.mm:hover,.mm.on{background:var(--s2);}
+.mm-n{font-size:9px;color:var(--w3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px;}
+.mm-v{font-size:12px;font-weight:600;}
+.mm-c{font-size:10px;font-weight:500;}
+
+/* ─ DENSE GRID ─ */
+.dg{display:grid;grid-template-columns:repeat(12,1fr);gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;}
+.dc{background:var(--s1);padding:1.25rem;transition:background .15s;}
+.dc:hover{background:var(--s2);}
+.c4{grid-column:span 4;}.c3{grid-column:span 3;}.c5{grid-column:span 5;}
+.c6{grid-column:span 6;}.c7{grid-column:span 7;}.c8{grid-column:span 8;}.c12{grid-column:span 12;}
+.r2{grid-row:span 2;}
+.dtag{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--w3);margin-bottom:.5rem;}
+.dnum{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--gr);}
+.dnum.lg{font-size:62px;}.dnum.rd{color:var(--rd);}.dnum.sm{font-size:30px;}
+.dbody{font-size:13px;color:var(--w3);line-height:1.6;margin-top:.4rem;}
+.dtitle{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:.4rem;}
+.pbar{height:3px;background:var(--w02);border-radius:2px;margin:.75rem 0 .3rem;}
+.pfill{height:100%;border-radius:2px;background:var(--gr);}
+.plbl{display:flex;justify-content:space-between;font-size:10px;color:var(--w3);}
+.hm-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:.75rem;}
+.hmc{border-radius:6px;padding:6px;text-align:center;cursor:pointer;transition:filter .15s;}
+.hmc:hover{filter:brightness(1.3);}
+.hmc-t{font-size:9px;font-weight:700;letter-spacing:.03em;margin-bottom:1px;}
+.hmc-p{font-size:9px;font-weight:600;}
+
+/* ─ MERCADOS FULL ─ */
+.mkfull{display:grid;grid-template-columns:1fr 300px;gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;}
+.mkf-l{background:var(--s1);padding:1.25rem;}
+.mkf-r{background:var(--s2);padding:1.25rem;display:flex;flex-direction:column;gap:8px;}
+.mf-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:.75rem;}
+.mft{background:var(--s2);border:1px solid var(--w05);color:var(--w3);font-size:11px;font-weight:500;padding:5px 12px;border-radius:6px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;}
+.mft.on{background:var(--gr);color:#000;border-color:var(--gr);}
+.mf-info{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.5rem;}
+.mf-price{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;}
+.mf-name{font-size:10px;color:var(--w3);margin-top:2px;}
+.mf-chg{font-size:12px;font-weight:600;}
+.mini-c{background:var(--s1);border:1px solid var(--w02);border-radius:var(--r);padding:.75rem;cursor:pointer;transition:border-color .15s;}
+.mini-c:hover{border-color:var(--w1);}
+.mc-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+.mc-name{font-size:10px;color:var(--w3);text-transform:uppercase;letter-spacing:.06em;}
+.mc-val{font-size:13px;font-weight:600;}
+.mc-chg{font-size:10px;font-weight:600;}
+
+/* ─ SIMULATOR ─ */
+.sim{display:grid;grid-template-columns:1fr 360px;gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;}
+.sim-l{background:var(--s1);padding:1.75rem;}
+.sim-r{background:var(--s2);padding:1.75rem;display:flex;flex-direction:column;gap:1rem;}
+.sim-t{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:.25rem;}
+.sim-s{font-size:13px;color:var(--w3);margin-bottom:1.5rem;line-height:1.5;}
+.sl{display:flex;justify-content:space-between;font-size:12px;color:var(--w3);margin-bottom:5px;}
+.sv{color:var(--gr);font-weight:600;}
+input[type=range]{width:100%;-webkit-appearance:none;height:2px;background:var(--w1);border-radius:1px;outline:none;cursor:pointer;margin-bottom:1.1rem;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:var(--gr);border:2px solid var(--bg);cursor:pointer;}
+.res{background:var(--bg);border:1px solid var(--w05);border-radius:var(--r);padding:1.25rem;}
+.res-lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--w3);margin-bottom:.3rem;}
+.res-val{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;color:var(--gr);line-height:1;letter-spacing:-.03em;}
+.res-sub{font-size:12px;color:var(--w3);margin:.2rem 0 .75rem;}
+.res-r{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--w02);font-size:12px;}
+.res-r:last-child{border:none;}
+.res-rl{color:var(--w3);}
+.res-rv{font-weight:500;}
+.res-rv.g{color:var(--gr);}
+.res-rv.r{color:var(--rd);}
+.bars{display:flex;align-items:flex-end;gap:2px;height:50px;margin-top:.75rem;}
+.bar{flex:1;border-radius:2px 2px 0 0;background:var(--gr2);border-top:1px solid var(--gr3);min-height:2px;transition:height .5s;}
+.bar.a{background:var(--gr);}
+.diff-box{background:var(--bg);border:1px solid var(--w05);border-radius:var(--r);padding:1rem;text-align:center;}
+.diff-lbl{font-size:10px;color:var(--w3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.3rem;}
+.diff-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--gr);}
+.diff-sub{font-size:11px;color:var(--w3);margin-top:.2rem;}
+
+/* ─ QUIZ ─ */
+.quiz-wrap{background:var(--s1);border:1px solid var(--w05);border-radius:var(--r2);overflow:hidden;}
+.quiz-head{padding:1.5rem;border-bottom:1px solid var(--w02);display:flex;align-items:center;justify-content:space-between;}
+.quiz-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;}
+.quiz-prog-wrap{display:flex;align-items:center;gap:10px;}
+.quiz-prog-bar{width:120px;height:3px;background:var(--w05);border-radius:2px;}
+.quiz-prog-fill{height:100%;border-radius:2px;background:var(--gr);transition:width .4s;}
+.quiz-prog-txt{font-size:11px;color:var(--w3);}
+.quiz-body{padding:1.75rem;}
+.q-step{display:none;}
+.q-step.show{display:block;}
+.q-num{font-size:10px;color:var(--gr);letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:.5rem;}
+.q-text{font-family:'Syne',sans-serif;font-size:19px;font-weight:700;margin-bottom:1.25rem;line-height:1.2;}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.qopt{background:var(--s2);border:1px solid var(--w05);border-radius:var(--r);padding:1rem;cursor:pointer;transition:all .15s;text-align:left;}
+.qopt:hover{border-color:var(--w1);background:var(--s3);}
+.qopt.sel{border-color:var(--gr);background:var(--gr2);}
+.qopt-t{font-size:13px;font-weight:500;margin-bottom:2px;}
+.qopt-s{font-size:11px;color:var(--w3);}
+.quiz-nav{display:flex;justify-content:flex-end;gap:8px;margin-top:1.25rem;}
+.qbtn{background:var(--gr);color:#000;border:none;border-radius:8px;padding:10px 22px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:opacity .15s;}
+.qbtn:hover{opacity:.88;}
+.qbtn.sec{background:var(--s2);color:var(--w);border:1px solid var(--w05);}
+/* resultado quiz */
+.qresult{display:none;padding:1.75rem;}
+.qr-profile{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.qr-left{background:var(--s2);border:1px solid var(--w05);border-radius:var(--r);padding:1.5rem;text-align:center;}
+.qr-icon{font-size:40px;margin-bottom:.5rem;}
+.qr-name{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--gr);margin-bottom:.25rem;}
+.qr-desc{font-size:13px;color:var(--w3);line-height:1.5;}
+.qr-right{display:flex;flex-direction:column;gap:.5rem;}
+.qr-alloc{background:var(--s2);border:1px solid var(--w05);border-radius:var(--r);padding:.75rem;}
+.qra-head{display:flex;justify-content:space-between;margin-bottom:.3rem;}
+.qra-asset{font-size:12px;font-weight:500;}
+.qra-pct{font-size:12px;font-weight:700;color:var(--gr);}
+.qra-bar{height:3px;background:var(--w02);border-radius:2px;}
+.qra-fill{height:100%;border-radius:2px;background:var(--gr);}
+.qr-cta{background:var(--gr);color:#000;border:none;border-radius:8px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;width:100%;margin-top:.5rem;transition:opacity .15s;}
+.qr-cta:hover{opacity:.88;}
+.qr-restart{font-size:12px;color:var(--w3);cursor:pointer;text-align:center;margin-top:.5rem;transition:color .15s;}
+.qr-restart:hover{color:var(--w);}
+
+/* ─ IRS CALCULATOR ─ */
+.irs-wrap{display:grid;grid-template-columns:1fr 340px;gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;}
+.irs-l{background:var(--s1);padding:1.75rem;}
+.irs-r{background:var(--s2);padding:1.75rem;display:flex;flex-direction:column;gap:.75rem;}
+.irs-t{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:.25rem;}
+.irs-s{font-size:13px;color:var(--w3);margin-bottom:1.25rem;line-height:1.5;}
+.irs-row{margin-bottom:1rem;}
+.irs-lbl{font-size:12px;color:var(--w3);margin-bottom:6px;display:block;letter-spacing:.02em;}
+.irs-inp{width:100%;background:var(--bg);border:1px solid var(--w05);border-radius:8px;padding:10px 13px;color:var(--w);font-size:14px;font-family:'Inter',sans-serif;outline:none;transition:border-color .15s;}
+.irs-inp::placeholder{color:var(--w3);}
+.irs-inp:focus{border-color:var(--gr);}
+.irs-sel{width:100%;background:var(--bg);border:1px solid var(--w05);border-radius:8px;padding:10px 13px;color:var(--w);font-size:13px;font-family:'Inter',sans-serif;outline:none;appearance:none;cursor:pointer;}
+.irs-calc-btn{width:100%;background:var(--gr);color:#000;border:none;border-radius:8px;padding:11px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:opacity .15s;margin-top:.5rem;}
+.irs-calc-btn:hover{opacity:.88;}
+.irs-res{background:var(--bg);border:1px solid var(--w05);border-radius:var(--r);padding:1.25rem;}
+.irs-res-lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--w3);margin-bottom:.3rem;}
+.irs-res-val{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;line-height:1;margin-bottom:.2rem;}
+.irs-res-sub{font-size:12px;color:var(--w3);margin-bottom:1rem;}
+.irs-detail{display:flex;flex-direction:column;gap:0;}
+.irs-det-r{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--w02);font-size:12px;}
+.irs-det-r:last-child{border:none;}
+.irs-det-l{color:var(--w3);}
+.irs-det-v{font-weight:500;}
+.irs-det-v.g{color:var(--gr);}
+.irs-det-v.r{color:var(--rd);}
+.irs-det-v.y{color:var(--yw);}
+.irs-note{background:var(--gr2);border:1px solid var(--gr3);border-radius:8px;padding:.75rem;font-size:11px;color:var(--w6);line-height:1.5;}
+.irs-note strong{color:var(--gr);}
+.irs-info{background:var(--s1);border:1px solid var(--w05);border-radius:var(--r);padding:1rem;}
+.ii-title{font-size:12px;font-weight:600;margin-bottom:.5rem;}
+.ii-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--w02);font-size:11px;}
+.ii-row:last-child{border:none;}
+.ii-l{color:var(--w3);}
+.ii-v{font-weight:500;}
+
+/* ─ PORTFÓLIO USA ─ */
+.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;}
+.pf-col{background:var(--s1);}
+.pf-col.feat{background:rgba(0,255,148,.04);position:relative;}
+.pf-feat-b{position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--gr);color:#000;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 12px;border-radius:0 0 6px 6px;}
+.pf-head{padding:1.25rem 1.25rem 1rem;border-bottom:1px solid var(--w02);text-align:center;}
+.pf-ico{font-size:22px;margin-bottom:.3rem;}
+.pf-name{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;}
+.pf-hz{font-size:10px;color:var(--w3);margin-top:2px;}
+.pf-items{padding:.75rem 1.25rem;}
+.pfi{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--w02);font-size:12px;}
+.pfi:last-child{border:none;}
+.pfi-a{color:var(--w3);}
+.pfi-p{font-weight:700;}
+.pf-ret{padding:.75rem 1.25rem;border-top:1px solid var(--w02);font-size:12px;color:var(--w3);}
+.pf-ret strong{color:var(--w);}
+
+/* ─ PARCEIROS ─ */
+.pr-row{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;}
+.pr-c{background:var(--s1);padding:1.25rem;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;position:relative;transition:background .15s;}
+.pr-c:hover{background:var(--s2);}
+.pr-badge{position:absolute;top:8px;right:8px;font-size:8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 5px;border-radius:3px;background:var(--gr2);color:var(--gr);border:1px solid var(--gr3);}
+.pr-logo{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;line-height:1;}
+.pr-type{font-size:10px;color:var(--w3);}
+
+/* ─ TESTEMUNHOS ─ */
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;}
+.tc{background:var(--s1);padding:1.25rem;position:relative;}
+.tc-q{font-size:36px;font-family:'Syne',sans-serif;font-weight:800;color:var(--gr);opacity:.15;position:absolute;top:8px;left:12px;line-height:1;}
+.tc-stars{color:var(--gr);font-size:10px;letter-spacing:2px;margin-bottom:.5rem;}
+.tc-txt{font-size:13px;color:var(--w6);line-height:1.7;margin-bottom:1rem;font-style:italic;padding-top:.25rem;}
+.tc-auth{display:flex;align-items:center;gap:8px;}
+.tc-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:#000;flex-shrink:0;}
+.tc-name{font-size:12px;font-weight:600;}
+.tc-loc{font-size:10px;color:var(--w3);}
+
+/* ─ CERT ─ */
+.cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;}
+.cc{background:var(--s1);padding:1.25rem;transition:background .15s;}
+.cc:hover{background:var(--s2);}
+.cc-i{font-size:20px;margin-bottom:.4rem;}
+.cc-t{font-size:13px;font-weight:600;margin-bottom:.25rem;}
+.cc-b{font-size:12px;color:var(--w3);line-height:1.55;}
+
+/* ─ GESTÃO ─ */
+.mgmt{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;margin-bottom:1rem;}
+.mgmt-c{background:var(--s1);padding:1.25rem;position:relative;}
+.mgmt-n{position:absolute;top:10px;right:12px;font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--w02);}
+.mgmt-i{font-size:20px;margin-bottom:.5rem;}
+.mgmt-t{font-size:14px;font-weight:600;margin-bottom:.3rem;}
+.mgmt-b{font-size:12px;color:var(--w3);line-height:1.6;}
+.acta{display:grid;grid-template-columns:1fr 320px;gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;}
+.acta-l{background:var(--s1);padding:2rem;}
+.acta-r{background:var(--s2);padding:2rem;}
+.atag{display:inline-block;background:var(--gr2);border:1px solid var(--gr3);color:var(--gr);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:4px;margin-bottom:.75rem;}
+.atitle{font-family:'Syne',sans-serif;font-size:clamp(18px,2.5vw,26px);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:.6rem;}
+.abody{font-size:13px;color:var(--w3);line-height:1.65;margin-bottom:1.25rem;}
+.alist{display:flex;flex-direction:column;gap:5px;}
+.ali{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--w6);}
+.ali::before{content:'✓';color:var(--gr);font-weight:700;flex-shrink:0;}
+.price-box{background:var(--bg);border:1px solid var(--w05);border-radius:var(--r);padding:1.25rem;margin-bottom:.75rem;}
+.pb-lbl{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--w3);margin-bottom:.3rem;}
+.pb-val{font-family:'Syne',sans-serif;font-size:46px;font-weight:800;color:var(--gr);line-height:1;letter-spacing:-.03em;}
+.pb-sub{font-size:12px;color:var(--w3);margin-bottom:1rem;}
+.pb-btn{display:block;text-align:center;background:var(--gr);color:#000;font-size:13px;font-weight:700;padding:11px;border-radius:8px;margin-bottom:.6rem;transition:opacity .15s;}
+.pb-btn:hover{opacity:.88;}
+.pb-guar{font-size:11px;color:var(--w3);display:flex;gap:5px;line-height:1.5;}
+.astats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r);overflow:hidden;}
+.as-c{background:var(--s1);padding:.75rem;text-align:center;}
+.as-v{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--gr);}
+.as-l{font-size:9px;color:var(--w3);margin-top:2px;}
+
+/* ─ CAPTURA ─ */
+.cap-bar{background:var(--s1);border:1px solid var(--w05);border-radius:var(--r2);padding:2rem;text-align:center;position:relative;overflow:hidden;margin:1.5rem 0;}
+.cap-bar::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gr),transparent);opacity:.4;}
+.cap-t{font-family:'Syne',sans-serif;font-size:clamp(20px,3vw,30px);font-weight:800;letter-spacing:-.03em;margin-bottom:.4rem;}
+.cap-t em{color:var(--gr);font-style:normal;}
+.cap-s{font-size:13px;color:var(--w3);max-width:420px;margin:0 auto 1.25rem;line-height:1.6;}
+.cap-form{display:flex;gap:8px;max-width:400px;margin:0 auto;}
+.cap-inp{flex:1;background:var(--bg);border:1px solid var(--w05);border-radius:8px;padding:10px 13px;color:var(--w);font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .15s;}
+.cap-inp::placeholder{color:var(--w3);}
+.cap-inp:focus{border-color:var(--gr);}
+.cap-btn{background:var(--gr);color:#000;border:none;border-radius:8px;padding:10px 20px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;white-space:nowrap;transition:opacity .15s;}
+.cap-btn:hover{opacity:.88;}
+.cap-note{font-size:11px;color:var(--w3);margin-top:6px;}
+
+/* ─ CONTACTO ─ */
+.cont{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;}
+.cont-l{background:var(--s1);padding:1.75rem;display:flex;flex-direction:column;gap:8px;}
+.cont-r{background:var(--s2);padding:1.75rem;}
+.ci{display:flex;align-items:center;gap:10px;padding:.65rem;background:var(--s2);border:1px solid var(--w02);border-radius:var(--r);transition:border-color .15s;}
+.ci:hover{border-color:var(--w1);}
+.ci-ic{width:32px;height:32px;border-radius:7px;background:var(--gr2);border:1px solid var(--gr3);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.ci-lbl{font-size:9px;color:var(--w3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1px;}
+.ci-val{font-size:12px;font-weight:500;}
+.ci-val a{color:var(--gr);}
+.cf-t{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:1rem;}
+.cf-r{margin-bottom:.65rem;}
+.cf-lbl{font-size:11px;color:var(--w3);display:block;margin-bottom:4px;}
+.cf-inp,.cf-ta{width:100%;background:var(--bg);border:1px solid var(--w05);border-radius:8px;padding:9px 12px;color:var(--w);font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:border-color .15s;}
+.cf-inp::placeholder,.cf-ta::placeholder{color:var(--w3);}
+.cf-inp:focus,.cf-ta:focus{border-color:var(--gr);}
+.cf-ta{resize:vertical;min-height:80px;}
+.cf-btn{width:100%;background:var(--gr);color:#000;border:none;border-radius:8px;padding:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;margin-top:.4rem;transition:opacity .15s;}
+.cf-btn:hover{opacity:.88;}
+
+/* ─ FAQ ─ */
+.faq{border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;}
+.fq{border-bottom:1px solid var(--w02);cursor:pointer;}
+.fq:last-child{border:none;}
+.fqq{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.25rem;font-size:13px;font-weight:500;transition:color .15s;}
+.fq:hover .fqq{color:var(--gr);}
+.fqi{width:20px;height:20px;border-radius:50%;border:1px solid var(--w1);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--w3);flex-shrink:0;transition:all .3s;}
+.fq.op .fqi{transform:rotate(45deg);border-color:var(--gr);color:var(--gr);}
+.fqa{font-size:12px;color:var(--w3);line-height:1.65;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .25s;}
+.fq.op .fqa{max-height:150px;padding:.6rem 1.25rem;}
+
+/* ─ MARQUEE ─ */
+.mq{overflow:hidden;background:var(--s1);border-top:1px solid var(--w02);border-bottom:1px solid var(--w02);padding:9px 0;}
+.mq-t{display:flex;animation:mq 30s linear infinite;width:max-content;}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mqi{display:inline-flex;align-items:center;gap:12px;padding:0 1.5rem;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--w3);white-space:nowrap;}
+.mqi::after{content:'·';color:var(--gr);opacity:.5;}
+
+/* ─ FOOTER ─ */
+footer{border-top:1px solid var(--w02);padding:1.25rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;}
+.f-logo{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;letter-spacing:-.02em;}
+.f-logo b{color:var(--gr);}
+.f-links{display:flex;gap:1rem;flex-wrap:wrap;}
+.f-links a{font-size:11px;color:var(--w3);transition:color .15s;}
+.f-links a:hover{color:var(--w);}
+.f-copy{font-size:11px;color:var(--w3);}
+.f-copy a{color:var(--gr);}
+
+/* ─ VIP STYLES ─ */
+.nav-vip{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f5c842,#c9a227);color:#000;font-size:12px;font-weight:700;padding:7px 16px;border-radius:6px;transition:all .2s;letter-spacing:.02em;position:relative;overflow:hidden;}
+.nav-vip::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.2),transparent);opacity:0;transition:opacity .2s;}
+.nav-vip:hover::before{opacity:1;}
+.nav-vip:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(245,200,66,.35);}
+
+.vip-hero-banner{background:linear-gradient(135deg,rgba(245,200,66,.08) 0%,rgba(245,200,66,.03) 100%);border:1px solid rgba(245,200,66,.25);border-radius:var(--r2);padding:1.25rem 1.75rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;position:relative;overflow:hidden;margin-top:.75rem;}
+.vip-hero-banner::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,200,66,.6),transparent);}
+.vhb-gem{font-size:26px;animation:gemFloat 3s ease-in-out infinite;flex-shrink:0;}
+@keyframes gemFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.vhb-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:#f5c842;margin-bottom:2px;}
+.vhb-sub{font-size:11px;color:var(--w3);line-height:1.4;}
+.vhb-btn{background:linear-gradient(135deg,#f5c842,#c9a227);color:#000;font-size:12px;font-weight:700;padding:9px 20px;border-radius:8px;white-space:nowrap;transition:all .2s;flex-shrink:0;}
+.vhb-btn:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,200,66,.4);}
+
+.vip-section{background:linear-gradient(135deg,rgba(245,200,66,.07) 0%,rgba(0,255,148,.04) 100%);border:1px solid rgba(245,200,66,.2);border-radius:var(--r2);overflow:hidden;margin-bottom:2.5rem;position:relative;}
+.vip-section::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#f5c842,#00ff94,transparent);}
+.vs-inner{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;padding:2rem 2.5rem;}
+.vs-tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#f5c842;font-weight:700;margin-bottom:.5rem;display:flex;align-items:center;gap:6px;}
+.vs-title{font-family:'Syne',sans-serif;font-size:clamp(20px,2.5vw,30px);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:.5rem;}
+.vs-title em{color:#f5c842;font-style:normal;}
+.vs-desc{font-size:14px;color:var(--w3);line-height:1.6;max-width:560px;}
+.vs-plans{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:1.25rem;}
+.vs-plan-badge{background:rgba(245,200,66,.1);border:1px solid rgba(245,200,66,.2);border-radius:8px;padding:.5rem .75rem;text-align:center;}
+.vs-plan-price{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#f5c842;line-height:1;}
+.vs-plan-name{font-size:10px;color:var(--w3);letter-spacing:.06em;text-transform:uppercase;margin-top:2px;}
+.vs-sep{font-size:18px;color:var(--w1);}
+.vs-right{display:flex;flex-direction:column;gap:10px;flex-shrink:0;}
+.vs-btn-primary{background:linear-gradient(135deg,#f5c842,#c9a227);color:#000;font-size:14px;font-weight:700;padding:14px 28px;border-radius:10px;text-align:center;transition:all .2s;white-space:nowrap;}
+.vs-btn-primary:hover{opacity:.9;transform:translateY(-2px);box-shadow:0 8px 32px rgba(245,200,66,.4);}
+.vs-btn-secondary{border:1px solid rgba(245,200,66,.3);color:#f5c842;font-size:13px;font-weight:500;padding:11px 28px;border-radius:10px;text-align:center;transition:all .2s;white-space:nowrap;}
+.vs-btn-secondary:hover{border-color:rgba(245,200,66,.6);background:rgba(245,200,66,.05);}
+.vs-features{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 2.5rem 2rem;}
+.vsf{background:rgba(0,0,0,.3);border:1px solid rgba(245,200,66,.1);border-radius:8px;padding:.75rem;display:flex;align-items:flex-start;gap:8px;}
+.vsf-i{font-size:16px;flex-shrink:0;}
+.vsf-t{font-size:12px;font-weight:500;color:var(--w6);margin-bottom:1px;}
+.vsf-s{font-size:10px;color:var(--w3);}
+
+@media(max-width:768px){
+  .vs-inner{grid-template-columns:1fr;}
+  .vs-right{flex-direction:row;}
+  .vs-features{grid-template-columns:repeat(2,1fr);}
+  .vip-hero-banner{flex-direction:column;text-align:center;}
+}
+
+@media(max-width:1024px){
+  .hero{grid-template-columns:1fr;min-height:auto;}
+  .hero-l{padding:2rem 0;border-right:none;border-bottom:1px solid var(--w02);}
+  .hero-r{padding:2rem 0;}
+  .c4,.c3,.c5,.c7,.c8{grid-column:span 6;}
+  .c6{grid-column:span 12;}
+  .sim,.irs-wrap,.acta,.cont,.mkfull{grid-template-columns:1fr;}
+  .pf-grid,.t-grid,.pr-row{grid-template-columns:1fr 1fr;}
+  .cert-grid,.mgmt{grid-template-columns:1fr 1fr;}
+  .q-opts{grid-template-columns:1fr;}
+  .qr-profile{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .mkt-mini{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:640px){
+  .wrap{padding:0 1rem;}
+  .c4,.c3,.c5,.c6,.c7,.c8,.c12{grid-column:span 12;}
+  .pf-grid,.t-grid,.pr-row,.cert-grid,.mgmt{grid-template-columns:1fr;}
+  .cap-form{flex-direction:column;}
+  .h-stats{grid-template-columns:1fr;background:none;border:none;gap:1px;}
+  .h-stat{border-radius:var(--r)!important;}
+  footer{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<!-- POP-UP -->
+<div class="popup-overlay" id="popup">
+  <div class="popup-box">
+    <span class="popup-close" onclick="closePopup()">×</span>
+    <div class="popup-tag">🎁 Oferta exclusiva</div>
+    <div class="popup-title">Antes de saíres —<br/><em>leva o guia gratuito.</em></div>
+    <div class="popup-sub">Aprende a investir no mercado americano em português. S&P 500, Dow Jones, Nasdaq, Commodities — passo a passo.</div>
+    <div class="popup-benefits">
+      <div class="pb-item">Guia PDF completo</div>
+      <div class="pb-item">Estratégias reais</div>
+      <div class="pb-item">Sem jargão técnico</div>
+      <div class="pb-item">100% gratuito</div>
+    </div>
+    <div class="popup-form">
+      <input type="email" class="popup-inp" id="popupEmail" placeholder="O teu melhor email"/>
+      <button class="popup-btn" onclick="popupSubscribe()">Enviar guia agora →</button>
+    </div>
+    <div class="popup-note">Sem spam · Cancelas quando quiseres</div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker"><div class="tk-inner" id="tkinner"></div></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Activo<b>.</b></a>
+  <div class="nav-links">
+    <a href="#mercados">Mercados</a>
+    <a href="#simulador">Simulador</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#irs">IRS Cripto</a>
+    <a href="#portfolio">Portfólio</a>
+    <a href="#assessoria">Assessoria</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <a href="activo-vip.html" class="nav-vip">💎 Acesso VIP</a>
+    <button class="nav-btn" onclick="openPopup()">Guia Grátis →</button>
+  </div>
+</nav>
+
+<div class="page">
+<div class="wrap">
+
+<!-- HERO -->
+<section class="sec">
+<div class="hero">
+  <div class="hero-l">
+    <div class="h-pill"><span class="h-dot"></span>Mercado Americano para Portugueses</div>
+    <h1>Investe no<br/><span class="gr">mercado</span><br/><span class="out">americano.</span></h1>
+    <p class="h-sub">S&P 500, Dow Jones, NASDAQ, ações americanas, ouro e petróleo — os activos mais poderosos do mundo, acessíveis a qualquer português a partir de €1.</p>
+    <div class="h-btns">
+      <a href="#quiz" class="btn-g">Descobre o teu perfil →</a>
+      <a href="#simulador" class="btn-o">Ver simulador</a>
+    </div>
+    <!-- VIP BANNER NO HERO -->
+    <a href="activo-vip.html" class="vip-hero-banner">
+      <div class="vhb-gem">💎</div>
+      <div style="flex:1;">
+        <div class="vhb-title">Acesso VIP — Assessor com +18 anos de experiência</div>
+        <div class="vhb-sub">Mentoria exclusiva · Sinais diários · Gestão de capital directa · Grupos privados</div>
+      </div>
+      <div class="vhb-btn">Ver planos VIP →</div>
+    </a>
+    <div class="h-stats">
+      <div class="h-stat"><div class="hsv">$61T</div><div class="hsl">capitalização total<br/>do mercado americano</div></div>
+      <div class="h-stat"><div class="hsv">+10,7%</div><div class="hsl">retorno médio anual<br/>S&P 500 (50 anos)</div></div>
+      <div class="h-stat"><div class="hsv">€1</div><div class="hsl">montante mínimo para<br/>começar a investir</div></div>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="mkt-panel">
+      <div class="mkt-head">
+        <span class="mh-title">Mercado Americano — Ao Vivo</span>
+        <span class="mh-live"><span class="h-dot" style="width:5px;height:5px;"></span>LIVE</span>
+      </div>
+      <!-- MINI CHART TRADINGVIEW NO HERO -->
+      <div class="tradingview-widget-container" style="height:340px;">
+        <div class="tradingview-widget-container__widget" style="height:340px;"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+        {
+          "symbol":"FOREXCOM:SPXUSD",
+          "width":"100%",
+          "height":340,
+          "locale":"pt",
+          "dateRange":"12M",
+          "colorTheme":"dark",
+          "isTransparent":true,
+          "autosize":false,
+          "largeChartUrl":"",
+          "chartOnly":false,
+          "noTimeScale":false
+        }
+        </script>
+      </div>
+      <!-- QUOTES RÁPIDOS -->
+      <div class="mkt-mini">
+        <div class="mm on">
+          <div class="mm-n">S&P 500</div>
+          <div class="mm-v up" id="sq0">—</div>
+          <div class="mm-c up">▲ NYSE</div>
+        </div>
+        <div class="mm">
+          <div class="mm-n">DOW JONES</div>
+          <div class="mm-v dn" id="sq1">—</div>
+          <div class="mm-c dn">▼ NYSE</div>
+        </div>
+        <div class="mm">
+          <div class="mm-n">OURO</div>
+          <div class="mm-v up" id="sq2">—</div>
+          <div class="mm-c up">▲ COMEX</div>
+        </div>
+        <div class="mm">
+          <div class="mm-n">PETRÓLEO</div>
+          <div class="mm-v up" id="sq3">—</div>
+          <div class="mm-c up">▲ NYMEX</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+</div>
+<div class="mq"><div class="mq-t">
+  <span class="mqi">S&P 500</span><span class="mqi">Dow Jones</span><span class="mqi">NASDAQ 100</span><span class="mqi">Ouro XAU/USD</span><span class="mqi">Petróleo WTI</span><span class="mqi">Apple · Microsoft · NVIDIA</span><span class="mqi">Warren Buffett · Value Investing</span><span class="mqi">Dividendos</span><span class="mqi">ETF S&P500</span><span class="mqi">Ações Americanas</span>
+  <span class="mqi">S&P 500</span><span class="mqi">Dow Jones</span><span class="mqi">NASDAQ 100</span><span class="mqi">Ouro XAU/USD</span><span class="mqi">Petróleo WTI</span><span class="mqi">Apple · Microsoft · NVIDIA</span><span class="mqi">Warren Buffett · Value Investing</span><span class="mqi">Dividendos</span><span class="mqi">ETF S&P500</span><span class="mqi">Ações Americanas</span>
+</div></div>
+<div class="wrap">
+
+<!-- SECÇÃO VIP DESTAQUE -->
+<div class="vip-section" style="margin-top:2.5rem;">
+  <div class="vs-inner">
+    <div>
+      <div class="vs-tag">💎 <span>Acesso exclusivo · Vagas limitadas</span></div>
+      <div class="vs-title">Investe com um especialista<br/>ao <em>teu lado.</em></div>
+      <div class="vs-desc">Mais de 18 anos de experiência no mercado financeiro internacional. Mentoria exclusiva, sinais em tempo real e gestão de capital directa — para quem quer resultados reais com total segurança.</div>
+      <div class="vs-plans">
+        <div class="vs-plan-badge">
+          <div class="vs-plan-price">497€</div>
+          <div class="vs-plan-name">Mentoria VIP</div>
+        </div>
+        <div class="vs-sep">vs</div>
+        <div class="vs-plan-badge" style="background:rgba(245,200,66,.15);border-color:rgba(245,200,66,.4);">
+          <div class="vs-plan-price">997€</div>
+          <div class="vs-plan-name">💎 Licença Diamante</div>
+        </div>
+        <div style="font-size:12px;color:var(--w3);align-self:center;">por mês · cancelas quando quiseres</div>
+      </div>
+    </div>
+    <div class="vs-right">
+      <a href="activo-vip.html" class="vs-btn-primary">💎 Ver planos VIP →</a>
+      <a href="activo-vip.html#assessor" class="vs-btn-secondary">Conhecer o assessor</a>
+    </div>
+  </div>
+  <div class="vs-features">
+    <div class="vsf">
+      <div class="vsf-i">📊</div>
+      <div><div class="vsf-t">Sinais diários</div><div class="vsf-s">S&P 500 · Ouro · Nasdaq</div></div>
+    </div>
+    <div class="vsf">
+      <div class="vsf-i">🎓</div>
+      <div><div class="vsf-t">Mentoria 5x/semana</div><div class="vsf-s">Segunda a sexta · ao vivo</div></div>
+    </div>
+    <div class="vsf">
+      <div class="vsf-i">💼</div>
+      <div><div class="vsf-t">Gestão directa</div><div class="vsf-s">Operações pelo assessor</div></div>
+    </div>
+    <div class="vsf">
+      <div class="vsf-i">🔒</div>
+      <div><div class="vsf-t">Capital seguro</div><div class="vsf-s">Sempre na tua conta</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MERCADOS -->
+<section class="sec" id="mercados">
+  <div class="sec-head">
+    <div class="sh-left"><div class="sh-tag">Mercados Americanos</div><div class="sh-title">Índices, ações e<br/><em>commodities ao vivo.</em></div></div>
+    <div class="sh-right">Dados reais em tempo real via TradingView — os mesmos gráficos que traders profissionais usam.</div>
+  </div>
+
+  <!-- TICKER TRADINGVIEW -->
+  <div style="margin-bottom:1rem;border-radius:var(--r2);overflow:hidden;border:1px solid var(--w02);">
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+      {
+        "symbols":[
+          {"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},
+          {"proName":"FOREXCOM:NSXUSD","title":"NASDAQ 100"},
+          {"description":"Dow Jones","proName":"FOREXCOM:DJI"},
+          {"description":"Ouro","proName":"TVC:GOLD"},
+          {"description":"Petróleo WTI","proName":"TVC:USOIL"},
+          {"description":"NVIDIA","proName":"NASDAQ:NVDA"},
+          {"description":"Apple","proName":"NASDAQ:AAPL"},
+          {"description":"Microsoft","proName":"NASDAQ:MSFT"},
+          {"description":"EUR/USD","proName":"FX:EURUSD"},
+          {"description":"Bitcoin","proName":"BITSTAMP:BTCUSD"},
+          {"description":"Prata","proName":"TVC:SILVER"}
+        ],
+        "showSymbolLogo":true,
+        "isTransparent":true,
+        "displayMode":"adaptive",
+        "colorTheme":"dark",
+        "locale":"pt"
+      }
+      </script>
+    </div>
+  </div>
+
+  <!-- GRÁFICO PRINCIPAL + MINI WIDGETS -->
+  <div style="display:grid;grid-template-columns:1fr 340px;gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;margin-bottom:1rem;">
+
+    <!-- GRÁFICO PRINCIPAL TRADINGVIEW -->
+    <div style="background:var(--s1);padding:0;min-height:480px;">
+      <div class="tradingview-widget-container" style="height:480px;">
+        <div id="tradingview_main" style="height:480px;"></div>
+        <script type="text/javascript" src="https://s3.tradingview.com/tv.js" async></script>
+        <script type="text/javascript">
+        window.addEventListener('load',function(){
+          if(typeof TradingView!=='undefined'){
+            new TradingView.widget({
+              width:'100%',height:480,
+              symbol:'FOREXCOM:SPXUSD',
+              interval:'D',timezone:'Europe/Lisbon',
+              theme:'dark',style:'1',locale:'pt',
+              toolbar_bg:'#0c0c0c',
+              enable_publishing:false,
+              hide_top_toolbar:false,
+              hide_legend:false,
+              save_image:false,
+              container_id:'tradingview_main',
+              backgroundColor:'rgba(12,12,12,1)',
+              gridColor:'rgba(240,237,232,0.03)',
+              overrides:{
+                'mainSeriesProperties.candleStyle.upColor':'#00ff94',
+                'mainSeriesProperties.candleStyle.downColor':'#ff4444',
+                'mainSeriesProperties.candleStyle.borderUpColor':'#00ff94',
+                'mainSeriesProperties.candleStyle.borderDownColor':'#ff4444',
+                'mainSeriesProperties.candleStyle.wickUpColor':'#00ff94',
+                'mainSeriesProperties.candleStyle.wickDownColor':'#ff4444'
+              }
+            });
+          }
+        });
+        </script>
+      </div>
+    </div>
+
+    <!-- COLUNA LATERAL — mini quotes -->
+    <div style="background:var(--s2);display:flex;flex-direction:column;gap:1px;background:var(--w02);">
+
+      <!-- QUOTE S&P 500 -->
+      <div style="background:var(--s2);flex:1;min-height:80px;">
+        <div class="tradingview-widget-container" style="height:100%;">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
+          {"symbol":"FOREXCOM:SPXUSD","width":"100%","height":80,"locale":"pt","colorTheme":"dark","isTransparent":true}
+          </script>
+        </div>
+      </div>
+
+      <!-- QUOTE NASDAQ -->
+      <div style="background:var(--s1);flex:1;min-height:80px;">
+        <div class="tradingview-widget-container" style="height:100%;">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
+          {"symbol":"FOREXCOM:NSXUSD","width":"100%","height":80,"locale":"pt","colorTheme":"dark","isTransparent":true}
+          </script>
+        </div>
+      </div>
+
+      <!-- QUOTE OURO -->
+      <div style="background:var(--s2);flex:1;min-height:80px;">
+        <div class="tradingview-widget-container" style="height:100%;">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
+          {"symbol":"TVC:GOLD","width":"100%","height":80,"locale":"pt","colorTheme":"dark","isTransparent":true}
+          </script>
+        </div>
+      </div>
+
+      <!-- QUOTE PETRÓLEO -->
+      <div style="background:var(--s1);flex:1;min-height:80px;">
+        <div class="tradingview-widget-container" style="height:100%;">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
+          {"symbol":"TVC:USOIL","width":"100%","height":80,"locale":"pt","colorTheme":"dark","isTransparent":true}
+          </script>
+        </div>
+      </div>
+
+      <!-- QUOTE NVIDIA -->
+      <div style="background:var(--s2);flex:1;min-height:80px;">
+        <div class="tradingview-widget-container" style="height:100%;">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
+          {"symbol":"NASDAQ:NVDA","width":"100%","height":80,"locale":"pt","colorTheme":"dark","isTransparent":true}
+          </script>
+        </div>
+      </div>
+
+      <!-- QUOTE BITCOIN -->
+      <div style="background:var(--s1);flex:1;min-height:80px;">
+        <div class="tradingview-widget-container" style="height:100%;">
+          <div class="tradingview-widget-container__widget"></div>
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
+          {"symbol":"BITSTAMP:BTCUSD","width":"100%","height":80,"locale":"pt","colorTheme":"dark","isTransparent":true}
+          </script>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- HEATMAP MERCADO AMERICANO -->
+  <div style="border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;margin-bottom:1rem;">
+    <div style="padding:.75rem 1rem;background:var(--s1);border-bottom:1px solid var(--w02);display:flex;align-items:center;justify-content:space-between;">
+      <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--w3);">Mapa de Calor — S&P 500 por Sector</div>
+      <div style="font-size:10px;color:var(--gr);display:flex;align-items:center;gap:5px;"><span style="width:5px;height:5px;border-radius:50%;background:var(--gr);display:inline-block;animation:pulse 2s infinite;"></span>TEMPO REAL</div>
+    </div>
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js" async>
+      {
+        "exchanges":[],
+        "dataSource":"SPX500",
+        "grouping":"sector",
+        "blockSize":"market_cap_basic",
+        "blockColor":"change",
+        "locale":"pt",
+        "symbolUrl":"",
+        "colorTheme":"dark",
+        "hasTopBar":false,
+        "isDataSetEnabled":false,
+        "isZoomEnabled":true,
+        "hasSymbolTooltip":true,
+        "isMonoSize":false,
+        "width":"100%",
+        "height":400
+      }
+      </script>
+    </div>
+  </div>
+
+  <!-- SCREENER DE AÇÕES AMERICANAS -->
+  <div style="border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;">
+    <div style="padding:.75rem 1rem;background:var(--s1);border-bottom:1px solid var(--w02);">
+      <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--w3);">Top Ações Americanas — Mercado Ao Vivo</div>
+    </div>
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+      {
+        "colorTheme":"dark",
+        "dateRange":"12M",
+        "showChart":true,
+        "locale":"pt",
+        "width":"100%",
+        "height":400,
+        "largeChartUrl":"",
+        "isTransparent":true,
+        "showSymbolLogo":true,
+        "showFloatingTooltip":false,
+        "plotLineColorGrowing":"rgba(0,255,148,1)",
+        "plotLineColorFalling":"rgba(255,68,68,1)",
+        "gridLineColor":"rgba(240,237,232,0.06)",
+        "scaleFontColor":"rgba(240,237,232,0.4)",
+        "belowLineFillColorGrowing":"rgba(0,255,148,0.12)",
+        "belowLineFillColorFalling":"rgba(255,68,68,0.12)",
+        "belowLineFillColorGrowingBottom":"rgba(0,255,148,0)",
+        "belowLineFillColorFallingBottom":"rgba(255,68,68,0)",
+        "symbolActiveColor":"rgba(0,255,148,0.12)",
+        "tabs":[
+          {
+            "title":"Índices USA",
+            "symbols":[
+              {"s":"FOREXCOM:SPXUSD","d":"S&P 500"},
+              {"s":"FOREXCOM:NSXUSD","d":"Nasdaq 100"},
+              {"s":"FOREXCOM:DJI","d":"Dow Jones"},
+              {"s":"CBOE:VIX","d":"VIX Volatilidade"}
+            ],
+            "originalTitle":"Indices"
+          },
+          {
+            "title":"Ações Tech",
+            "symbols":[
+              {"s":"NASDAQ:NVDA","d":"NVIDIA"},
+              {"s":"NASDAQ:AAPL","d":"Apple"},
+              {"s":"NASDAQ:MSFT","d":"Microsoft"},
+              {"s":"NASDAQ:AMZN","d":"Amazon"},
+              {"s":"NASDAQ:META","d":"Meta"},
+              {"s":"NASDAQ:TSLA","d":"Tesla"}
+            ]
+          },
+          {
+            "title":"Commodities",
+            "symbols":[
+              {"s":"TVC:GOLD","d":"Ouro"},
+              {"s":"TVC:USOIL","d":"Petróleo WTI"},
+              {"s":"TVC:SILVER","d":"Prata"},
+              {"s":"TVC:NATURALGAS","d":"Gás Natural"}
+            ]
+          },
+          {
+            "title":"Forex & Crypto",
+            "symbols":[
+              {"s":"FX:EURUSD","d":"EUR/USD"},
+              {"s":"FX:GBPUSD","d":"GBP/USD"},
+              {"s":"BITSTAMP:BTCUSD","d":"Bitcoin"},
+              {"s":"BITSTAMP:ETHUSD","d":"Ethereum"}
+            ]
+          }
+        ]
+      }
+      </script>
+    </div>
+  </div>
+
+</section>
+
+<!-- SIMULADOR -->
+<section class="sec" id="simulador">
+  <div class="sec-head">
+    <div class="sh-left"><div class="sh-tag">Simulador</div><div class="sh-title">S&P 500 vs depósito.<br/><em>A diferença que ninguém te mostra.</em></div></div>
+    <div class="sh-right">O S&P 500 retornou em média 10,7% ao ano nos últimos 50 anos. O teu banco oferece 1,3%.</div>
+  </div>
+  <div class="sim">
+    <div class="sim-l">
+      <div class="sim-t">Simula o crescimento do teu capital</div>
+      <div class="sim-s">Dois cenários: investir no S&P 500 vs. deixar no depósito bancário. Mexe nos sliders e vê a diferença em tempo real.</div>
+      <div><div class="sl"><span>Montante inicial</span><span class="sv" id="vi">€5.000</span></div><input type="range" min="500" max="50000" step="500" value="5000" id="ri" oninput="calc()"/></div>
+      <div><div class="sl"><span>Investimento mensal</span><span class="sv" id="vm">€200</span></div><input type="range" min="0" max="2000" step="50" value="200" id="rm" oninput="calc()"/></div>
+      <div><div class="sl"><span>Retorno anual estimado</span><span class="sv" id="vr">10%</span></div><input type="range" min="3" max="15" step="0.5" value="10" id="rr" oninput="calc()"/></div>
+      <div><div class="sl"><span>Período de investimento</span><span class="sv" id="va">20 anos</span></div><input type="range" min="1" max="40" step="1" value="20" id="ra" oninput="calc()"/></div>
+      <div id="simChart" style="margin-top:1rem;width:100%;"></div>    </div>
+    <div class="sim-r">
+      <div class="res">
+        <div class="res-lbl">S&P 500 — valor final</div>
+        <div class="res-val" id="rt">€191.920</div>
+        <div class="res-sub" id="rs">daqui a 20 anos · 10% ao ano</div>
+        <div class="res-r"><span class="res-rl">Capital total investido</span><span class="res-rv" id="rc">€53.000</span></div>
+        <div class="res-r"><span class="res-rl">Ganho com juros compostos</span><span class="res-rv g" id="rg">+€138.920</span></div>
+        <div class="res-r"><span class="res-rl">Multiplicador</span><span class="res-rv g" id="rx">3,62×</span></div>
+        <div class="res-r"><span class="res-rl">Depósito bancário (1,3%)</span><span class="res-rv r" id="rd">€67.200</span></div>
+        <div class="bars" id="simBars"></div>
+      </div>
+      <div class="diff-box">
+        <div class="diff-lbl">Ganhas a mais vs. banco</div>
+        <div class="diff-val" id="rDiff">+€124.720</div>
+        <div class="diff-sub">investindo no S&P 500</div>
+      </div>
+      <a href="#quiz" class="btn-g" style="text-align:center;display:block;">Descobre o teu perfil →</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="sec" id="quiz">
+  <div class="sec-head">
+    <div class="sh-left"><div class="sh-tag">Quiz</div><div class="sh-title">Qual é o teu perfil<br/><em>de investidor?</em></div></div>
+    <div class="sh-right">5 perguntas. Resultado imediato. Portfólio recomendado para o teu perfil.</div>
+  </div>
+  <div class="quiz-wrap">
+    <div class="quiz-head">
+      <div class="quiz-title">Descobre o teu perfil de investidor</div>
+      <div class="quiz-prog-wrap">
+        <div class="quiz-prog-bar"><div class="quiz-prog-fill" id="qpfill" style="width:20%"></div></div>
+        <div class="quiz-prog-txt" id="qptxt">1 / 5</div>
+      </div>
+    </div>
+    <div class="quiz-body" id="quizBody">
+      <!-- Q1 -->
+      <div class="q-step show" id="qs0">
+        <div class="q-num">Pergunta 01 / 05</div>
+        <div class="q-text">Se o teu portfólio caísse 20% em 3 meses, o que farias?</div>
+        <div class="q-opts">
+          <div class="qopt" onclick="selectOpt(this,0,0)"><div class="qopt-t">Venderia tudo</div><div class="qopt-s">Prefiro proteger o capital</div></div>
+          <div class="qopt" onclick="selectOpt(this,0,1)"><div class="qopt-t">Venderia metade</div><div class="qopt-s">Reduzia o risco</div></div>
+          <div class="qopt" onclick="selectOpt(this,0,2)"><div class="qopt-t">Mantinha</div><div class="qopt-s">Mercados recuperam</div></div>
+          <div class="qopt" onclick="selectOpt(this,0,3)"><div class="qopt-t">Comprava mais</div><div class="qopt-s">É uma oportunidade</div></div>
+        </div>
+        <div class="quiz-nav"><button class="qbtn" onclick="nextQ(1)">Próxima →</button></div>
+      </div>
+      <!-- Q2 -->
+      <div class="q-step" id="qs1">
+        <div class="q-num">Pergunta 02 / 05</div>
+        <div class="q-text">Qual é o teu horizonte de investimento?</div>
+        <div class="q-opts">
+          <div class="qopt" onclick="selectOpt(this,1,0)"><div class="qopt-t">Menos de 2 anos</div><div class="qopt-s">Preciso do dinheiro em breve</div></div>
+          <div class="qopt" onclick="selectOpt(this,1,1)"><div class="qopt-t">2 a 5 anos</div><div class="qopt-s">Médio prazo</div></div>
+          <div class="qopt" onclick="selectOpt(this,1,2)"><div class="qopt-t">5 a 15 anos</div><div class="qopt-s">Longo prazo</div></div>
+          <div class="qopt" onclick="selectOpt(this,1,3)"><div class="qopt-t">Mais de 15 anos</div><div class="qopt-s">Construção de riqueza</div></div>
+        </div>
+        <div class="quiz-nav"><button class="qbtn sec" onclick="nextQ(0)">← Anterior</button><button class="qbtn" onclick="nextQ(2)">Próxima →</button></div>
+      </div>
+      <!-- Q3 -->
+      <div class="q-step" id="qs2">
+        <div class="q-num">Pergunta 03 / 05</div>
+        <div class="q-text">Qual é o teu principal objectivo financeiro?</div>
+        <div class="q-opts">
+          <div class="qopt" onclick="selectOpt(this,2,0)"><div class="qopt-t">Preservar capital</div><div class="qopt-s">Não quero perder o que tenho</div></div>
+          <div class="qopt" onclick="selectOpt(this,2,1)"><div class="qopt-t">Renda passiva</div><div class="qopt-s">Dividendos e juros regulares</div></div>
+          <div class="qopt" onclick="selectOpt(this,2,2)"><div class="qopt-t">Crescimento moderado</div><div class="qopt-s">Equilibrio risco / retorno</div></div>
+          <div class="qopt" onclick="selectOpt(this,2,3)"><div class="qopt-t">Máximo crescimento</div><div class="qopt-s">Aceito maior volatilidade</div></div>
+        </div>
+        <div class="quiz-nav"><button class="qbtn sec" onclick="nextQ(1)">← Anterior</button><button class="qbtn" onclick="nextQ(3)">Próxima →</button></div>
+      </div>
+      <!-- Q4 -->
+      <div class="q-step" id="qs3">
+        <div class="q-num">Pergunta 04 / 05</div>
+        <div class="q-text">Qual é o teu nível de experiência com investimentos?</div>
+        <div class="q-opts">
+          <div class="qopt" onclick="selectOpt(this,3,0)"><div class="qopt-t">Nenhum</div><div class="qopt-s">Nunca investi antes</div></div>
+          <div class="qopt" onclick="selectOpt(this,3,1)"><div class="qopt-t">Básico</div><div class="qopt-s">Certificados ou depósitos</div></div>
+          <div class="qopt" onclick="selectOpt(this,3,2)"><div class="qopt-t">Intermédio</div><div class="qopt-s">ETFs ou fundos</div></div>
+          <div class="qopt" onclick="selectOpt(this,3,3)"><div class="qopt-t">Avançado</div><div class="qopt-s">Ações, opções ou futuros</div></div>
+        </div>
+        <div class="quiz-nav"><button class="qbtn sec" onclick="nextQ(2)">← Anterior</button><button class="qbtn" onclick="nextQ(4)">Próxima →</button></div>
+      </div>
+      <!-- Q5 -->
+      <div class="q-step" id="qs4">
+        <div class="q-num">Pergunta 05 / 05</div>
+        <div class="q-text">Quanto podes investir por mês no mercado americano?</div>
+        <div class="q-opts">
+          <div class="qopt" onclick="selectOpt(this,4,0)"><div class="qopt-t">Até €100</div><div class="qopt-s">A começar devagar</div></div>
+          <div class="qopt" onclick="selectOpt(this,4,1)"><div class="qopt-t">€100 a €500</div><div class="qopt-s">Investidor regular</div></div>
+          <div class="qopt" onclick="selectOpt(this,4,2)"><div class="qopt-t">€500 a €2.000</div><div class="qopt-s">Comprometido com o crescimento</div></div>
+          <div class="qopt" onclick="selectOpt(this,4,3)"><div class="qopt-t">Mais de €2.000</div><div class="qopt-s">Investidor dedicado</div></div>
+        </div>
+        <div class="quiz-nav"><button class="qbtn sec" onclick="nextQ(3)">← Anterior</button><button class="qbtn" onclick="showResult()">Ver resultado →</button></div>
+      </div>
+    </div>
+    <!-- RESULTADO -->
+    <div class="qresult" id="qresult">
+      <div style="margin-bottom:1.25rem;">
+        <div style="font-size:10px;color:var(--gr);letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:.4rem;">O teu perfil</div>
+        <div style="font-family:Syne,sans-serif;font-size:22px;font-weight:800;" id="qrTitle">Perfil Moderado</div>
+        <div style="font-size:13px;color:var(--w3);margin-top:.25rem;" id="qrDesc">Equilíbrio entre crescimento e segurança. Horizonte de 5-15 anos.</div>
+      </div>
+      <div class="qr-profile">
+        <div class="qr-left">
+          <div class="qr-icon" id="qrIcon">⚖️</div>
+          <div class="qr-name" id="qrName">Moderado</div>
+          <div class="qr-desc" id="qrDescS">Retorno esperado 8-12% ao ano com volatilidade controlada.</div>
+        </div>
+        <div class="qr-right" id="qrAllocs"></div>
+      </div>
+      <button class="qr-cta" onclick="openPopup()">Receber plano completo por email →</button>
+      <div class="qr-restart" onclick="restartQuiz()">↺ Refazer o quiz</div>
+    </div>
+  </div>
+</section>
+
+<!-- IRS CRIPTO -->
+<section class="sec" id="irs">
+  <div class="sec-head">
+    <div class="sh-left"><div class="sh-tag">Calculadora IRS Cripto</div><div class="sh-title">Quanto pagas de impostos<br/><em>nas tuas mais-valias?</em></div></div>
+    <div class="sh-right">Em Portugal, as regras mudaram. Calcula exactamente o que deves ao Estado antes de vender.</div>
+  </div>
+  <div class="irs-wrap">
+    <div class="irs-l">
+      <div class="irs-t">Calculadora de IRS — Criptomoedas em Portugal</div>
+      <div class="irs-s">Introduz os dados da tua operação e calcula automaticamente o imposto a pagar. Válido para 2024/2025.</div>
+      <div class="irs-row"><label class="irs-lbl">Valor de compra (€)</label><input type="number" class="irs-inp" id="irsCompra" placeholder="Ex: 5000" value="5000" oninput="calcIRS()"/></div>
+      <div class="irs-row"><label class="irs-lbl">Valor de venda (€)</label><input type="number" class="irs-inp" id="irsVenda" placeholder="Ex: 12000" value="12000" oninput="calcIRS()"/></div>
+      <div class="irs-row"><label class="irs-lbl">Período de detenção</label>
+        <select class="irs-sel" id="irsPeriodo" onchange="calcIRS()">
+          <option value="menos365">Menos de 365 dias</option>
+          <option value="mais365" selected>Mais de 365 dias</option>
+        </select>
+      </div>
+      <div class="irs-row"><label class="irs-lbl">Tipo de operação</label>
+        <select class="irs-sel" id="irsTipo" onchange="calcIRS()">
+          <option value="spot" selected>Spot (compra/venda simples)</option>
+          <option value="staking">Staking / Yield (rendimento)</option>
+          <option value="nft">NFT</option>
+        </select>
+      </div>
+      <div class="irs-row"><label class="irs-lbl">Taxas e comissões pagas (€)</label><input type="number" class="irs-inp" id="irsTaxas" placeholder="Ex: 50" value="50" oninput="calcIRS()"/></div>
+      <button class="irs-calc-btn" onclick="calcIRS()">Calcular imposto →</button>
+    </div>
+    <div class="irs-r">
+      <div class="irs-res">
+        <div class="irs-res-lbl">Imposto a pagar</div>
+        <div class="irs-res-val" id="irsTotal" style="color:var(--rd)">€0</div>
+        <div class="irs-res-sub" id="irsSubtitle">Preenche os campos para calcular</div>
+        <div class="irs-detail">
+          <div class="irs-det-r"><span class="irs-det-l">Valor de compra</span><span class="irs-det-v" id="irsD1">€5.000</span></div>
+          <div class="irs-det-r"><span class="irs-det-l">Valor de venda</span><span class="irs-det-v" id="irsD2">€12.000</span></div>
+          <div class="irs-det-r"><span class="irs-det-l">Mais-valia bruta</span><span class="irs-det-v g" id="irsD3">€7.000</span></div>
+          <div class="irs-det-r"><span class="irs-det-l">Taxas deduzidas</span><span class="irs-det-v" id="irsD4">−€50</span></div>
+          <div class="irs-det-r"><span class="irs-det-l">Mais-valia líquida</span><span class="irs-det-v g" id="irsD5">€6.950</span></div>
+          <div class="irs-det-r"><span class="irs-det-l">Taxa de IRS aplicada</span><span class="irs-det-v y" id="irsD6">0%</span></div>
+          <div class="irs-det-r"><span class="irs-det-l">Imposto a pagar</span><span class="irs-det-v r" id="irsD7">€0</span></div>
+          <div class="irs-det-r"><span class="irs-det-l">Lucro líquido final</span><span class="irs-det-v g" id="irsD8">€6.950</span></div>
+        </div>
+      </div>
+      <div class="irs-note" id="irsNote">
+        <strong>Regra chave:</strong> Em Portugal, mais-valias de cripto detidas mais de 365 dias estão <strong>isentas de IRS</strong> (art. 10.º CIRS). Menos de 365 dias são tributadas a <strong>28%</strong>.
+      </div>
+      <div class="irs-info">
+        <div class="ii-title">Taxas em Portugal 2024/2025</div>
+        <div class="ii-row"><span class="ii-l">Spot menos 365 dias</span><span class="ii-v" style="color:var(--rd)">28%</span></div>
+        <div class="ii-row"><span class="ii-l">Spot mais de 365 dias</span><span class="ii-v" style="color:var(--gr)">Isento</span></div>
+        <div class="ii-row"><span class="ii-l">Staking / Yield</span><span class="ii-v" style="color:var(--yw)">28%</span></div>
+        <div class="ii-row"><span class="ii-l">NFTs</span><span class="ii-v" style="color:var(--yw)">28%</span></div>
+        <div class="ii-row"><span class="ii-l">Mineração</span><span class="ii-v" style="color:var(--rd)">IRS tabela</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFÓLIO MERCADO AMERICANO -->
+<section class="sec" id="portfolio">
+  <div class="sec-head">
+    <div class="sh-left"><div class="sh-tag">Portfólio USA</div><div class="sh-title">Como construir o teu portfólio<br/><em>no mercado americano.</em></div></div>
+    <div class="sh-right">Três estratégias testadas — da mais conservadora à mais agressiva. Todas focadas no mercado americano.</div>
+  </div>
+  <div class="pf-grid">
+    <div class="pf-col">
+      <div class="pf-head"><div class="pf-ico">🛡</div><div class="pf-name">Conservador</div><div class="pf-hz">Horizonte: 1–5 anos</div></div>
+      <div class="pf-items">
+        <div class="pfi"><span class="pfi-a">ETF S&P 500 (SPY/VOO)</span><span class="pfi-p" style="color:var(--bl)">40%</span></div>
+        <div class="pfi"><span class="pfi-a">ETF Obrigações USA (TLT)</span><span class="pfi-p" style="color:var(--bl)">30%</span></div>
+        <div class="pfi"><span class="pfi-a">Ouro (GLD)</span><span class="pfi-p" style="color:var(--bl)">20%</span></div>
+        <div class="pfi"><span class="pfi-a">Petróleo / Commodities</span><span class="pfi-p" style="color:var(--bl)">10%</span></div>
+      </div>
+      <div class="pf-ret">Retorno esperado: <strong>5–7% ao ano</strong></div>
+    </div>
+    <div class="pf-col feat">
+      <div class="pf-feat-b">Mais popular</div>
+      <div class="pf-head"><div class="pf-ico">⚖️</div><div class="pf-name">Moderado</div><div class="pf-hz">Horizonte: 5–15 anos</div></div>
+      <div class="pf-items">
+        <div class="pfi"><span class="pfi-a">ETF S&P 500 (SPY/VOO)</span><span class="pfi-p" style="color:var(--gr)">50%</span></div>
+        <div class="pfi"><span class="pfi-a">ETF NASDAQ 100 (QQQ)</span><span class="pfi-p" style="color:var(--gr)">20%</span></div>
+        <div class="pfi"><span class="pfi-a">Ouro (GLD)</span><span class="pfi-p" style="color:var(--gr)">15%</span></div>
+        <div class="pfi"><span class="pfi-a">Ações americanas div.</span><span class="pfi-p" style="color:var(--gr)">10%</span></div>
+        <div class="pfi"><span class="pfi-a">Petróleo (USO)</span><span class="pfi-p" style="color:var(--gr)">5%</span></div>
+      </div>
+      <div class="pf-ret">Retorno esperado: <strong style="color:var(--gr)">8–12% ao ano</strong></div>
+    </div>
+    <div class="pf-col">
+      <div class="pf-head"><div class="pf-ico">🚀</div><div class="pf-name">Arrojado</div><div class="pf-hz">Horizonte: 15+ anos</div></div>
+      <div class="pf-items">
+        <div class="pfi"><span class="pfi-a">ETF NASDAQ 100 (QQQ)</span><span class="pfi-p" style="color:var(--rd)">40%</span></div>
+        <div class="pfi"><span class="pfi-a">Ações tech (NVDA,AAPL,MSFT)</span><span class="pfi-p" style="color:var(--rd)">30%</span></div>
+        <div class="pfi"><span class="pfi-a">ETF S&P 500 (SPY)</span><span class="pfi-p" style="color:var(--rd)">20%</span></div>
+        <div class="pfi"><span class="pfi-a">Commodities (Ouro+Petróleo)</span><span class="pfi-p" style="color:var(--rd)">10%</span></div>
+      </div>
+      <div class="pf-ret">Retorno esperado: <strong>12–18%+ ao ano</strong></div>
+    </div>
+  </div>
+  <!-- PROBLEMA BENTO -->
+  <div class="dg" style="margin-top:1rem;">
+    <div class="dc c4"><div class="dtag">Retorno médio S&P 500</div><div class="dnum">+10,7%</div><div class="dbody">ao ano nos últimos 50 anos. Sem excepção a nenhuma crise.</div></div>
+    <div class="dc c4"><div class="dtag">Empresas no S&P 500</div><div class="dnum sm">500</div><div class="dbody">das maiores empresas do mundo. Apple, Microsoft, NVIDIA, Amazon, Meta.</div></div>
+    <div class="dc c4"><div class="dtag">Capitalização total</div><div class="dnum sm">$61T</div><div class="dbody">O mercado americano representa 60% de toda a riqueza bolsista global.</div></div>
+    <div class="dc c6 r2"><div class="dtitle">Porque o mercado americano?</div><div class="dbody">O mercado americano é o mais líquido, transparente e regulado do mundo. Qualquer investidor português pode aceder a Apple, NVIDIA, S&P 500 ou ouro a partir de €1, através de corretoras como XTB, DEGIRO ou Trading212 — sem conta nos EUA, sem complicações.</div>
+    <div style="margin-top:1rem;"><div style="font-size:10px;color:var(--w3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem;">Desempenho hoje</div><div class="hm-grid" id="hmg2"></div></div></div>
+    <div class="dc c3"><div class="dtag">Liquidez diária</div><div class="dnum sm">$50B+</div><div class="dbody">Volume diário médio. Podes entrar e sair a qualquer momento.</div></div>
+    <div class="dc c3"><div class="dtag">Anos de dados históricos</div><div class="dnum sm">100+</div><div class="dbody">O S&P 500 existe desde 1928. É o activo mais estudado do mundo.</div></div>
+  </div>
+</section>
+
+<!-- ASSESSORIA -->
+<section class="sec" id="assessoria">
+  <div class="sec-head">
+    <div class="sh-left"><div class="sh-tag">Gestão & Assessoria</div><div class="sh-title">O teu assessor no<br/><em>mercado americano.</em></div></div>
+    <div class="sh-right">Constrói o teu portfólio USA com acompanhamento especializado, da análise ao plano de execução.</div>
+  </div>
+  <div class="mgmt">
+    <div class="mgmt-c"><div class="mgmt-n">01</div><div class="mgmt-i">📐</div><div class="mgmt-t">Análise do teu perfil</div><div class="mgmt-b">Avaliamos a tua tolerância ao risco, horizonte temporal e objectivos antes de recomendar qualquer activo.</div></div>
+    <div class="mgmt-c"><div class="mgmt-n">02</div><div class="mgmt-i">🇺🇸</div><div class="mgmt-t">Selecção de activos USA</div><div class="mgmt-b">Índices, ações, ETFs sectoriais, commodities — escolhemos os activos certos para o teu perfil e momento de mercado.</div></div>
+    <div class="mgmt-c"><div class="mgmt-n">03</div><div class="mgmt-i">⚖️</div><div class="mgmt-t">Gestão de risco</div><div class="mgmt-b">Stop-loss, diversificação sectorial, cobertura com ouro e obrigações. O portfólio americano feito com disciplina institucional.</div></div>
+    <div class="mgmt-c"><div class="mgmt-n">04</div><div class="mgmt-i">🗓</div><div class="mgmt-t">Plano de execução</div><div class="mgmt-b">Quando comprar, quanto investir, como rebalancear. Um plano com datas e montantes — não conselhos vagos.</div></div>
+    <div class="mgmt-c"><div class="mgmt-n">05</div><div class="mgmt-i">📊</div><div class="mgmt-t">Acompanhamento mensal</div><div class="mgmt-b">Revisões mensais do portfólio, ajustes à conjuntura económica americana e relatórios de desempenho.</div></div>
+    <div class="mgmt-c"><div class="mgmt-n">06</div><div class="mgmt-i">🔒</div><div class="mgmt-t">Confidencialidade total</div><div class="mgmt-b">Toda a informação partilhada nas sessões é estritamente confidencial. Fala com total abertura.</div></div>
+  </div>
+  <div class="acta">
+    <div class="acta-l">
+      <div class="atag">Assessoria Pessoal</div>
+      <div class="atitle">Constrói o teu portfólio<br/>no mercado americano.</div>
+      <div class="abody">Sessão individual de 90 minutos. Analisamos a tua situação, definimos o foco em índices/ações/commodities e saís com um plano de execução claro para os próximos 12 meses.</div>
+      <div class="alist">
+        <div class="ali">Diagnóstico financeiro completo</div>
+        <div class="ali">Selecção de activos americanos personalizada</div>
+        <div class="ali">Estratégia de entrada e gestão de risco</div>
+        <div class="ali">Acompanhamento de 30 dias incluído</div>
+        <div class="ali">Relatório PDF com plano completo</div>
+      </div>
+    </div>
+    <div class="acta-r">
+      <div class="price-box">
+        <div class="pb-lbl">Sessão individual</div>
+        <div class="pb-val">197€</div>
+        <div class="pb-sub">90 min · Online · Zoom/Meet</div>
+        <a href="#contacto" class="pb-btn">Marcar sessão agora →</a>
+        <div class="pb-guar">🛡 Satisfação garantida — devolvemos o valor se não ficares satisfeito.</div>
+      </div>
+      <div class="astats">
+        <div class="as-c"><div class="as-v">97%</div><div class="as-l">satisfação</div></div>
+        <div class="as-c"><div class="as-v">48h</div><div class="as-l">entrega PDF</div></div>
+        <div class="as-c"><div class="as-v">+500</div><div class="as-l">portfólios</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCEIROS -->
+<section class="sec" id="parceiros">
+  <div class="sec-head">
+    <div class="sh-left"><div class="sh-tag">Corretoras Recomendadas</div><div class="sh-title">Plataformas para aceder<br/><em>ao mercado americano.</em></div></div>
+    <div class="sh-right">Seleccionadas pela regulação, custos, facilidade de uso e acesso ao mercado americano. Zero comissões recebidas.</div>
+  </div>
+  <div class="pr-row">
+    <div class="pr-c"><div class="pr-badge">ETF USA</div><div class="pr-logo" style="color:#00a651;">DEGIRO</div><div class="pr-type">S&P 500 ETFs · Baixas comissões</div></div>
+    <div class="pr-c"><div class="pr-badge">AÇÕES USA</div><div class="pr-logo" style="color:#e84142;">XTB</div><div class="pr-type">Ações USA · Regulada CMVM</div></div>
+    <div class="pr-c"><div class="pr-badge">ZERO COM.</div><div class="pr-logo" style="color:#1DB954;font-size:13px;">Trading212</div><div class="pr-type">Comissão zero · Simples</div></div>
+    <div class="pr-c"><div class="pr-badge">AVANÇADO</div><div class="pr-logo" style="color:var(--bl);font-size:12px;">Interactive<br/>Brokers</div><div class="pr-type">Acesso total ao NYSE/NASDAQ</div></div>
+    <div class="pr-c"><div class="pr-badge">CRYPTO</div><div class="pr-logo" style="color:#F0B90B;">Binance</div><div class="pr-type">BTC · ETH · Futures</div></div>
+    <div class="pr-c"><div class="pr-badge">CRYPTO</div><div class="pr-logo" style="color:#F7931A;">Bybit</div><div class="pr-type">Derivados · Spot · Copy</div></div>
+  </div>
+</section>
+
+<!-- TESTEMUNHOS -->
+<section class="sec" id="testemunhos">
+  <div class="sec-head">
+    <div class="sh-left"><div class="sh-tag">Testemunhos</div><div class="sh-title">Portugueses que já investem<br/><em>no mercado americano.</em></div></div>
+  </div>
+  <div class="t-grid">
+    <div class="tc"><div class="tc-q">"</div><div class="tc-stars">★★★★★</div><div class="tc-txt">Nunca pensei que conseguiria investir no S&P 500. Em 30 dias aprendi a abrir conta, escolher o ETF certo e automatizar os depósitos mensais. Simples e directo.</div><div class="tc-auth"><div class="tc-av" style="background:var(--gr);">MF</div><div><div class="tc-name">Mariana F.</div><div class="tc-loc">Lisboa · Professora · 34 anos</div></div></div></div>
+    <div class="tc"><div class="tc-q">"</div><div class="tc-stars">★★★★★</div><div class="tc-txt">Tinha €15.000 em depósitos. Depois da assessoria, 60% está no S&P 500, 20% em ouro e 20% em obrigações americanas. Em 8 meses já superei o que o banco me daria em 5 anos.</div><div class="tc-auth"><div class="tc-av" style="background:var(--bl);">RC</div><div><div class="tc-name">Rui C.</div><div class="tc-loc">Porto · Engenheiro · 41 anos</div></div></div></div>
+    <div class="tc"><div class="tc-q">"</div><div class="tc-stars">★★★★★</div><div class="tc-txt">Como brasileiro em Portugal, não sabia como funciona o acesso ao mercado americano a partir daqui. A Activo explicou tudo — corretoras, fiscalidade, ETFs. Em português simples.</div><div class="tc-auth"><div class="tc-av" style="background:var(--yw);color:#000;">FS</div><div><div class="tc-name">Felipe S.</div><div class="tc-loc">Lisboa · Gestor · 35 anos</div></div></div></div>
+    <div class="tc"><div class="tc-q">"</div><div class="tc-stars">★★★★★</div><div class="tc-txt">A calculadora de IRS cripto salvou-me de um erro enorme. Ia vender antes de completar 365 dias e teria pago 28% de imposto. Agora espero e fico com tudo.</div><div class="tc-auth"><div class="tc-av" style="background:var(--or);color:#000;">JM</div><div><div class="tc-name">João M.</div><div class="tc-loc">Aveiro · Investidor · 31 anos</div></div></div></div>
+    <div class="tc"><div class="tc-q">"</div><div class="tc-stars">★★★★★</div><div class="tc-txt">Fiz o quiz, percebi que sou moderado, e recebi um portfólio personalizado. Agora invisto €300/mês no QQQ e €200 em ouro. O simulador mostrou-me que daqui a 15 anos terei mais de €200K.</div><div class="tc-auth"><div class="tc-av" style="background:var(--rd);">SR</div><div><div class="tc-name">Sofia R.</div><div class="tc-loc">Coimbra · Advogada · 38 anos</div></div></div></div>
+    <div class="tc"><div class="tc-q">"</div><div class="tc-stars">★★★★★</div><div class="tc-txt">O conteúdo sobre ações americanas é diferente de tudo o que vi em Portugal. Aprendi a analisar NVIDIA e Apple antes de investir. Fiz +34% em 10 meses. Não foi sorte — foi método.</div><div class="tc-auth"><div class="tc-av" style="background:var(--gr);color:#000;">AC</div><div><div class="tc-name">Ana C.</div><div class="tc-loc">Braga · Eng. Informática · 29 anos</div></div></div></div>
+  </div>
+</section>
+
+<!-- SEGURANÇA -->
+<section class="sec">
+  <div class="cert-grid">
+    <div class="cc"><div class="cc-i">🔒</div><div class="cc-t">Dados Protegidos RGPD</div><div class="cc-b">Toda a informação é encriptada e nunca partilhada com terceiros.</div></div>
+    <div class="cc"><div class="cc-i">🚫</div><div class="cc-t">Zero Conflito de Interesses</div><div class="cc-b">Não recebemos comissões de corretoras. 100% independente.</div></div>
+    <div class="cc"><div class="cc-i">📊</div><div class="cc-t">Dados Verificáveis</div><div class="cc-b">Todos os números são de fontes verificáveis: NYSE, Fed, BCE.</div></div>
+    <div class="cc"><div class="cc-i">🛡</div><div class="cc-t">Satisfação Garantida</div><div class="cc-b">Sessão de assessoria com garantia de devolução total se não ficares satisfeito.</div></div>
+    <div class="cc"><div class="cc-i">⚖️</div><div class="cc-t">Educação, não consultoria</div><div class="cc-b">Conteúdo educativo, não aconselhamento regulado pela CMVM.</div></div>
+    <div class="cc"><div class="cc-i">🌍</div><div class="cc-t">Corretoras Reguladas</div><div class="cc-b">Só recomendamos plataformas reguladas: ESMA, CMVM, BaFin.</div></div>
+    <div class="cc"><div class="cc-i">🔄</div><div class="cc-t">Conteúdo Actualizado</div><div class="cc-b">O mercado muda. O nosso conteúdo também. Actualizações incluídas.</div></div>
+    <div class="cc"><div class="cc-i">💬</div><div class="cc-t">Comunidade Activa</div><div class="cc-b">Telegram com investidores reais. Dúvidas respondidas pela comunidade.</div></div>
+  </div>
+</section>
+
+<!-- CAPTURA -->
+<div class="cap-bar" id="guia">
+  <div class="cap-t">Começa a investir no mercado americano. <em>É de graça.</em></div>
+  <div class="cap-s">Guia completo: S&P 500, NASDAQ, Ouro, Petróleo — como aceder a partir de Portugal em menos de 48 horas.</div>
+  <div class="cap-form"><input type="email" class="cap-inp" id="capEmail" placeholder="O teu email"/><button class="cap-btn" onclick="subscribe()">Enviar guia</button></div>
+  <div class="cap-note">Sem spam · Cancelas quando quiseres · 100% gratuito</div>
+</div>
+
+<!-- CONTACTO -->
+<section class="sec" id="contacto">
+  <div class="sec-head">
+    <div class="sh-left"><div class="sh-tag">Contacto</div><div class="sh-title">Fala connosco.<br/><em>Respondemos sempre.</em></div></div>
+  </div>
+  <div class="cont">
+    <div class="cont-l">
+      <div class="ci"><div class="ci-ic">✉️</div><div><div class="ci-lbl">Email</div><div class="ci-val"><a href="/cdn-cgi/l/email-protection#1d7c7e69746b7274736b786e6974737a5d7a707c7471337e7270"><span class="__cf_email__" data-cfemail="9bfaf8eff2edf4f2f5edfee8eff2f5fcdbfcf6faf2f7b5f8f4f6">[email&#160;protected]</span></a></div></div></div>
+      <div class="ci"><div class="ci-ic">📸</div><div><div class="ci-lbl">Instagram</div><div class="ci-val"><a href="https://instagram.com/activo.investing" target="_blank">@activo.investing</a></div></div></div>
+      <div class="ci"><div class="ci-ic">💬</div><div><div class="ci-lbl">Telegram</div><div class="ci-val"><a href="#guia">Comunidade gratuita →</a></div></div></div>
+      <div class="ci"><div class="ci-ic">⏱️</div><div><div class="ci-lbl">Resposta</div><div class="ci-val">Máximo 24 horas úteis</div></div></div>
+      <div class="ci"><div class="ci-ic">📍</div><div><div class="ci-lbl">Localização</div><div class="ci-val">Braga, Portugal 🇵🇹</div></div></div>
+    </div>
+    <div class="cont-r">
+      <div class="cf-t">Envia-nos uma mensagem</div>
+      <div class="cf-r"><label class="cf-lbl">Nome</label><input type="text" class="cf-inp" placeholder="Ex: João Silva" id="cfName"/></div>
+      <div class="cf-r"><label class="cf-lbl">Email</label><input type="email" class="cf-inp" placeholder="joao@email.com" id="cfEmail"/></div>
+      <div class="cf-r"><label class="cf-lbl">Assunto</label><input type="text" class="cf-inp" placeholder="Ex: Quero marcar assessoria" id="cfSub"/></div>
+      <div class="cf-r"><label class="cf-lbl">Mensagem</label><textarea class="cf-ta" placeholder="Escreve aqui..." id="cfMsg"></textarea></div>
+      <button class="cf-btn" onclick="sendMsg()">Enviar →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="sec-head">
+    <div class="sh-left"><div class="sh-tag">FAQ</div><div class="sh-title">Respostas <em>directas.</em></div></div>
+  </div>
+  <div class="faq">
+    <div class="fq" onclick="tfq(this)"><div class="fqq">Como posso investir no S&P 500 a partir de Portugal? <span class="fqi">+</span></div><div class="fqa">Abres conta numa corretora como XTB, DEGIRO ou Trading212. Pesquisas o ETF "SPY" ou "VOO". Fazes o depósito e compras. Em menos de 48 horas estás exposto ao mercado americano — sem conta nos EUA, sem complicações.</div></div>
+    <div class="fq" onclick="tfq(this)"><div class="fqq">Quais são os melhores ETFs para aceder ao mercado americano? <span class="fqi">+</span></div><div class="fqa">Os mais usados: VOO (S&P 500, taxa 0,03%/ano), QQQ (NASDAQ 100, taxa 0,20%), GLD (Ouro), USO (Petróleo). Para iniciantes, VOO ou SPY são a escolha mais simples e eficiente.</div></div>
+    <div class="fq" onclick="tfq(this)"><div class="fqq">Quanto tempo demoro a ver resultados? <span class="fqi">+</span></div><div class="fqa">O mercado americano não é para enriquecimento rápido. O S&P 500 cresceu em média 10,7% ao ano nos últimos 50 anos — mas com quedas anuais que podem chegar a 30-40%. O horizonte mínimo recomendado é 5 anos, sendo 10-15 anos o ideal.</div></div>
+    <div class="fq" onclick="tfq(this)"><div class="fqq">As mais-valias de ETFs americanos pagam IRS em Portugal? <span class="fqi">+</span></div><div class="fqa">Sim. Mais-valias de ETFs e ações americanas são tributadas em Portugal: 28% de taxa liberatória (ou englobamento se for mais favorável). Dividendos têm retenção na fonte nos EUA (15-30%) que pode ser parcialmente recuperada via convenção de dupla tributação.</div></div>
+    <div class="fq" onclick="tfq(this)"><div class="fqq">Qual a diferença entre índice, ETF e ação? <span class="fqi">+</span></div><div class="fqa">Índice (S&P 500) é uma lista de empresas com uma fórmula matemática. ETF (SPY) é um fundo que replica esse índice — compras no mercado como uma ação. Ação (AAPL) é uma parcela de uma empresa específica. Para a maioria dos investidores, ETF de índice é a escolha mais eficiente.</div></div>
+    <div class="fq" onclick="tfq(this)"><div class="fqq">O que são commodities e como investir nelas? <span class="fqi">+</span></div><div class="fqa">Commodities são matérias-primas: ouro, petróleo, prata, trigo. Podes investir via ETFs (GLD para ouro, USO para petróleo), CFDs em plataformas como XTB, ou futuros para investidores avançados. Servem como cobertura (hedge) contra inflação e volatilidade do mercado accionista.</div></div>
+  </div>
+</section>
+
+</div></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Activo<b>.</b></div>
+  <div class="f-links">
+    <a href="#mercados">Mercados</a><a href="#simulador">Simulador</a><a href="#quiz">Quiz</a>
+    <a href="#irs">IRS Cripto</a><a href="#portfolio">Portfólio</a><a href="#assessoria">Assessoria</a>
+    <a href="#parceiros">Corretoras</a><a href="#testemunhos">Testemunhos</a><a href="#contacto">Contacto</a><a href="#faq">FAQ</a>
+    <a href="activo-vip.html" style="color:#f5c842;font-weight:600;">💎 VIP</a>
+  </div>
+  <div class="f-copy">© 2026 Activo. · <a href="/cdn-cgi/l/email-protection#08696b7c617e6761667e6d7b7c61666f486f65696164266b6765"><span class="__cf_email__" data-cfemail="573634233e21383e39213224233e393017303a363e3b7934383a">[email&#160;protected]</span></a></div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ── TICKER ── */
+const TK=[
+  {n:'S&P 500',v:'5.580',c:'-0.24',u:false},{n:'DOW',v:'41.985',c:'-0.96',u:false},
+  {n:'NASDAQ',v:'17.322',c:'-2.01',u:false},{n:'DAX',v:'22.380',c:'-2.01',u:false},
+  {n:'FTSE 100',v:'9.918',c:'-1.44',u:false},{n:'OURO',v:'4.495',c:'+0.82',u:true},
+  {n:'PETRÓLEO',v:'88,40',c:'+4.00',u:true},{n:'BITCOIN',v:'68.420',c:'-1.20',u:false},
+  {n:'NVIDIA',v:'892',c:'+3.20',u:true},{n:'APPLE',v:'212',c:'-0.80',u:false},
+  {n:'PRATA',v:'33,12',c:'+0.44',u:true},{n:'EUR/USD',v:'1,0821',c:'-0.15',u:false},
+];
+const th=TK.map(m=>{const u=m.u||m.c[0]==='+';return`<div class="tki"><span style="width:4px;height:4px;border-radius:50%;background:${u?'#00ff94':'#ff4444'};display:inline-block"></span><span class="tki-n">${m.n}</span><span class="tki-v">${m.v}</span><span class="tki-c ${u?'up':'dn'}">${u?'▲':'▼'}${m.c}%</span></div>`;}).join('');
+document.getElementById('tkinner').innerHTML=th+th;
+
+/* ── CALCULATOR ── */
+function fmt(n){return'€'+Math.round(n).toLocaleString('pt-PT');}
+function calc(){
+  const I=+document.getElementById('ri').value,P=+document.getElementById('rm').value;
+  const R=+document.getElementById('rr').value/100,N=+document.getElementById('ra').value;
+  document.getElementById('vi').textContent=fmt(I);document.getElementById('vm').textContent=fmt(P);
+  document.getElementById('vr').textContent=document.getElementById('rr').value+'%';
+  document.getElementById('va').textContent=N+' anos';
+  const rm=R/12,nm=N*12;
+  const fv=I*Math.pow(1+rm,nm)+P*(Math.pow(1+rm,nm)-1)/rm;
+  const cap=I+P*nm;
+  const dep=I*Math.pow(1.013,N)+P*(Math.pow(1.013,N)-1)/.013;
+  document.getElementById('rt').textContent=fmt(fv);
+  document.getElementById('rs').textContent='daqui a '+N+' anos · '+document.getElementById('rr').value+'% ao ano';
+  document.getElementById('rc').textContent=fmt(cap);
+  document.getElementById('rg').textContent='+'+fmt(fv-cap);
+  document.getElementById('rx').textContent=(fv/cap).toFixed(2)+'×';
+  document.getElementById('rd').textContent=fmt(dep);
+  document.getElementById('rDiff').textContent='+'+fmt(fv-dep);
+  const steps=16;let maxV=0;const vals=[];
+  for(let i=1;i<=steps;i++){const t=Math.ceil(N/steps*i),n2=t*12,v=I*Math.pow(1+rm,n2)+P*(Math.pow(1+rm,n2)-1)/rm;vals.push(v);if(v>maxV)maxV=v;}
+  document.getElementById('simBars').innerHTML=vals.map((v,i)=>{const h=Math.max(2,Math.round((v/maxV)*46));const a=i===steps-1?' a':'';return`<div class="bar${a}" style="height:${h}px"></div>`;}).join('');
+  drawSim(I,P,R,N);
+}
+
+/* ── SIMULADOR GRÁFICO SVG (sem canvas) ── */
+function drawSim(I,P,R,N){
+  const wrap=document.getElementById('simChart');
+  if(!wrap)return;
+  const W=800,H=160,pad={t:10,r:10,b:28,l:50};
+  const cw=W-pad.l-pad.r,ch=H-pad.t-pad.b;
+  const rm=R/12;
+  const pts=[],dpts=[];
+  for(let y=0;y<=N;y++){
+    const nm=y*12;
+    pts.push(I*Math.pow(1+rm,nm)+P*(Math.pow(1+rm,nm)-1)/rm);
+    dpts.push(I*Math.pow(1.013,y)+P*(Math.pow(1.013,y)-1)/.013);
+  }
+  const mx=Math.max(...pts)*1.02,rng=mx||1;
+  const px=(v,i)=>pad.l+(i/N)*cw;
+  const py=(v)=>pad.t+ch-(v/rng)*ch;
+
+  // grade
+  let grid='';
+  for(let i=0;i<=3;i++){
+    const y=pad.t+(i/3)*ch;
+    const v=mx-(i/3)*rng;
+    grid+=`<line x1="${pad.l}" y1="${y}" x2="${pad.l+cw}" y2="${y}" stroke="rgba(240,237,232,0.05)" stroke-width="0.5"/>`;
+    grid+=`<text x="${pad.l-4}" y="${y+3}" font-size="9" fill="rgba(240,237,232,0.3)" text-anchor="end" font-family="Inter">${v>=1000?(v/1000).toFixed(0)+'K':v.toFixed(0)}</text>`;
+  }
+  const step=N<=10?1:N<=20?5:10;
+  for(let y=0;y<=N;y+=step){
+    const x=pad.l+(y/N)*cw;
+    grid+=`<text x="${x}" y="${H-4}" font-size="9" fill="rgba(240,237,232,0.3)" text-anchor="middle" font-family="Inter">${y}a</text>`;
+  }
+
+  // linhas
+  const lineD=pts.map((v,i)=>`${i===0?'M':'L'}${px(v,i)},${py(v)}`).join(' ');
+  const lineDep=dpts.map((v,i)=>`${i===0?'M':'L'}${px(v,i)},${py(v)}`).join(' ');
+  const areaD=`${lineD} L${px(0,N)},${py(0)} Z`;
+
+  wrap.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:${H}px;display:block;">
+    <defs>
+      <linearGradient id="simGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#00ff94" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="#00ff94" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    ${grid}
+    <path d="${areaD}" fill="url(#simGrad)"/>
+    <path d="${lineDep}" fill="none" stroke="#ff4444" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="${lineD}" fill="none" stroke="#00ff94" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="${px(0,N)}" cy="${py(pts[N])}" r="4" fill="#00ff94"/>
+    <line x1="${pad.l}" y1="${H-14}" x2="${pad.l+10}" y2="${H-14}" stroke="#00ff94" stroke-width="2"/>
+    <text x="${pad.l+14}" y="${H-10}" font-size="10" fill="rgba(240,237,232,0.6)" font-family="Inter">S&P 500</text>
+    <line x1="${pad.l+65}" y1="${H-14}" x2="${pad.l+75}" y2="${H-14}" stroke="#ff4444" stroke-width="2"/>
+    <text x="${pad.l+79}" y="${H-10}" font-size="10" fill="rgba(240,237,232,0.6)" font-family="Inter">Depósito</text>
+  </svg>`;
+}
+
+/* ── QUIZ ── */
+const qAnswers=new Array(5).fill(null);
+const PROFILES=[
+  {name:'Conservador',icon:'🛡',desc:'Protecção de capital com crescimento moderado.',short:'Retorno esperado 5–7% ao ano. Baixa volatilidade.',
+   allocs:[{a:'ETF S&P 500 (SPY)',p:40},{a:'ETF Obrigações USA (TLT)',p:30},{a:'Ouro (GLD)',p:20},{a:'Cash / Liquidez',p:10}]},
+  {name:'Moderado',icon:'⚖️',desc:'Equilíbrio entre crescimento e segurança.',short:'Retorno esperado 8–12% ao ano. Volatilidade controlada.',
+   allocs:[{a:'ETF S&P 500 (SPY/VOO)',p:50},{a:'ETF NASDAQ 100 (QQQ)',p:20},{a:'Ouro (GLD)',p:15},{a:'Ações USA div.',p:10},{a:'Petróleo (USO)',p:5}]},
+  {name:'Arrojado',icon:'🚀',desc:'Máximo crescimento com horizonte longo.',short:'Retorno esperado 12–18%+ ao ano. Alta volatilidade.',
+   allocs:[{a:'ETF NASDAQ 100 (QQQ)',p:40},{a:'Ações Tech (NVDA,AAPL)',p:30},{a:'ETF S&P 500 (SPY)',p:20},{a:'Commodities',p:10}]},
+];
+function selectOpt(el,q,val){
+  el.parentElement.querySelectorAll('.qopt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');qAnswers[q]=val;
+}
+function nextQ(i){
+  document.querySelectorAll('.q-step').forEach(s=>s.classList.remove('show'));
+  if(i>=0&&i<5){document.getElementById('qs'+i).classList.add('show');const p=(i+1)/5*100;document.getElementById('qpfill').style.width=p+'%';document.getElementById('qptxt').textContent=(i+1)+' / 5';}
+}
+function showResult(){
+  const score=qAnswers.reduce((s,v)=>s+(v||0),0);
+  const pi=score<=4?0:score<=9?1:2;
+  const pr=PROFILES[pi];
+  document.getElementById('qs4').classList.remove('show');
+  document.getElementById('quizBody').style.display='none';
+  document.getElementById('qpfill').style.width='100%';
+  document.getElementById('qptxt').textContent='Resultado';
+  const res=document.getElementById('qresult');res.style.display='block';
+  document.getElementById('qrTitle').textContent='Perfil '+pr.name;
+  document.getElementById('qrDesc').textContent=pr.desc;
+  document.getElementById('qrIcon').textContent=pr.icon;
+  document.getElementById('qrName').textContent=pr.name;
+  document.getElementById('qrDescS').textContent=pr.short;
+  document.getElementById('qrAllocs').innerHTML=pr.allocs.map(a=>`<div class="qr-alloc"><div class="qra-head"><span class="qra-asset">${a.a}</span><span class="qra-pct">${a.p}%</span></div><div class="qra-bar"><div class="qra-fill" style="width:${a.p}%"></div></div></div>`).join('');
+}
+function restartQuiz(){
+  document.getElementById('qresult').style.display='none';
+  document.getElementById('quizBody').style.display='block';
+  document.querySelectorAll('.q-step').forEach(s=>s.classList.remove('show'));
+  document.getElementById('qs0').classList.add('show');
+  document.getElementById('qpfill').style.width='20%';
+  document.getElementById('qptxt').textContent='1 / 5';
+  qAnswers.fill(null);
+  document.querySelectorAll('.qopt').forEach(o=>o.classList.remove('sel'));
+}
+
+/* ── IRS CALCULATOR ── */
+function calcIRS(){
+  const compra=+document.getElementById('irsCompra').value||0;
+  const venda=+document.getElementById('irsVenda').value||0;
+  const periodo=document.getElementById('irsPeriodo').value;
+  const tipo=document.getElementById('irsTipo').value;
+  const taxas=+document.getElementById('irsTaxas').value||0;
+  const bruta=venda-compra;
+  const liquida=Math.max(0,bruta-taxas);
+  let taxa=0,isentoMsg='';
+  if(tipo==='spot'&&periodo==='mais365'){taxa=0;isentoMsg='Isento (>365 dias)';}
+  else if(tipo==='spot'&&periodo==='menos365'){taxa=28;}
+  else if(tipo==='staking'){taxa=28;}
+  else if(tipo==='nft'){taxa=28;}
+  const imposto=liquida*taxa/100;
+  const lucroFinal=liquida-imposto;
+  document.getElementById('irsTotal').textContent=taxa===0?'€0 — Isento':'€'+Math.round(imposto).toLocaleString('pt-PT');
+  document.getElementById('irsTotal').style.color=taxa===0?'var(--gr)':'var(--rd)';
+  document.getElementById('irsSubtitle').textContent=taxa===0?'Isento de IRS — mantém o lucro todo':`Taxa de ${taxa}% sobre mais-valias líquidas`;
+  document.getElementById('irsD1').textContent='€'+compra.toLocaleString('pt-PT');
+  document.getElementById('irsD2').textContent='€'+venda.toLocaleString('pt-PT');
+  document.getElementById('irsD3').textContent=(bruta>=0?'+':'')+'€'+Math.round(bruta).toLocaleString('pt-PT');
+  document.getElementById('irsD3').style.color=bruta>=0?'var(--gr)':'var(--rd)';
+  document.getElementById('irsD4').textContent='−€'+taxas.toLocaleString('pt-PT');
+  document.getElementById('irsD5').textContent='€'+Math.round(liquida).toLocaleString('pt-PT');
+  document.getElementById('irsD6').textContent=taxa===0?'0% (Isento)':taxa+'%';
+  document.getElementById('irsD6').style.color=taxa===0?'var(--gr)':'var(--yw)';
+  document.getElementById('irsD7').textContent='€'+Math.round(imposto).toLocaleString('pt-PT');
+  document.getElementById('irsD7').style.color=taxa===0?'var(--gr)':'var(--rd)';
+  document.getElementById('irsD8').textContent='€'+Math.round(lucroFinal).toLocaleString('pt-PT');
+  document.getElementById('irsD8').style.color='var(--gr)';
+  const note=document.getElementById('irsNote');
+  if(taxa===0){note.innerHTML='<strong style="color:var(--gr)">✓ Isento de IRS!</strong> Como detiveste mais de 365 dias, esta mais-valia está isenta de imposto em Portugal. Guardas €'+Math.round(liquida).toLocaleString('pt-PT')+' líquidos.';}
+  else{note.innerHTML='<strong>Atenção:</strong> Menos de 365 dias de detenção implica <strong>28% de imposto</strong> sobre a mais-valia líquida. Considera esperar até completar 1 ano para poupar €'+Math.round(imposto).toLocaleString('pt-PT')+'.';}
+}
+
+/* ── POP-UP ── */
+let popupShown=false;
+function openPopup(){document.getElementById('popup').classList.add('show');}
+function closePopup(){document.getElementById('popup').classList.remove('show');}
+function popupSubscribe(){
+  const v=document.getElementById('popupEmail').value;
+  if(!v||!v.includes('@')){alert('Introduz um email válido.');return;}
+  const b=document.querySelector('.popup-btn');b.textContent='Enviado ✓';b.style.background='#00c47a';
+  document.getElementById('popupEmail').value='';
+  setTimeout(()=>closePopup(),2000);
+}
+document.addEventListener('mouseleave',e=>{if(e.clientY<0&&!popupShown){popupShown=true;openPopup();}});
+document.getElementById('popup').addEventListener('click',e=>{if(e.target===document.getElementById('popup'))closePopup();});
+
+/* ── FORMS ── */
+function subscribe(){const v=document.getElementById('capEmail').value;if(!v||!v.includes('@')){alert('Introduz um email válido.');return;}const b=document.querySelector('.cap-btn');b.textContent='Enviado ✓';b.style.background='#00c47a';document.getElementById('capEmail').value='';setTimeout(()=>{b.textContent='Enviar guia';b.style.background='';},3000);}
+function sendMsg(){const n=document.getElementById('cfName').value,e=document.getElementById('cfEmail').value,m=document.getElementById('cfMsg').value;if(!n||!e||!m){alert('Preenche todos os campos.');return;}const b=document.querySelector('.cf-btn');b.textContent='Enviado ✓';b.style.background='#00c47a';['cfName','cfEmail','cfSub','cfMsg'].forEach(id=>document.getElementById(id).value='');setTimeout(()=>{b.textContent='Enviar →';b.style.background='';},4000);}
+function tfq(el){const o=el.classList.contains('op');document.querySelectorAll('.fq').forEach(f=>f.classList.remove('op'));if(!o)el.classList.add('op');}
+
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded',()=>{
+  calc();
+  calcIRS();
+});

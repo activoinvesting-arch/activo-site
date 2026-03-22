@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Activo. VIP — Assessoria Exclusiva & Licença Diamante</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#030303;--s1:#090909;--s2:#0f0f0f;--s3:#141414;
+  --gr:#00ff94;--gr2:rgba(0,255,148,.08);--gr3:rgba(0,255,148,.18);
+  --gd:#f5c842;--gd2:rgba(245,200,66,.08);--gd3:rgba(245,200,66,.22);
+  --rd:#ff4444;--bl:#4d9fff;--or:#ff8c42;
+  --w:#f0ede8;--w7:rgba(240,237,232,.7);--w4:rgba(240,237,232,.4);
+  --w1:rgba(240,237,232,.1);--w05:rgba(240,237,232,.05);--w02:rgba(240,237,232,.02);
+  --r:12px;--r2:16px;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--w);font-family:'Inter',sans-serif;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+::selection{background:var(--gr);color:#000;}
+
+/* ── TICKER ── */
+.ticker{height:28px;background:#000;border-bottom:1px solid var(--w02);overflow:hidden;display:flex;align-items:center;}
+.tk{display:flex;white-space:nowrap;animation:tk 55s linear infinite;}
+@keyframes tk{to{transform:translateX(-50%)}}
+.tki{display:inline-flex;align-items:center;gap:6px;padding:0 18px;height:28px;border-right:1px solid var(--w02);font-size:10px;}
+.tki-n{color:var(--w4);}
+.tki-v{color:var(--w);font-weight:500;}
+.up{color:var(--gr);}
+.dn{color:var(--rd);}
+
+/* ── NAV ── */
+nav{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;background:rgba(3,3,3,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--w02);position:sticky;top:0;z-index:100;}
+.logo{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;letter-spacing:-.03em;}
+.logo b{color:var(--gr);}
+.logo span{font-size:10px;font-weight:500;color:var(--gd);letter-spacing:.1em;text-transform:uppercase;margin-left:6px;background:var(--gd2);border:1px solid var(--gd3);padding:2px 8px;border-radius:4px;}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-back{font-size:12px;color:var(--w4);transition:color .15s;}
+.nav-back:hover{color:var(--w);}
+.nav-cta{background:var(--gd);color:#000;font-size:12px;font-weight:700;padding:7px 18px;border-radius:6px;transition:opacity .15s;}
+.nav-cta:hover{opacity:.88;}
+
+/* ── WRAP ── */
+.wrap{max-width:1200px;margin:0 auto;padding:0 2rem;}
+.sec{padding:0 0 3rem;}
+
+/* ── HERO VIP ── */
+.hero-vip{min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding:4rem 0;position:relative;overflow:hidden;}
+.hv-bg{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(245,200,66,.04) 0%,transparent 65%),
+  radial-gradient(ellipse 40% 30% at 80% 80%,rgba(0,255,148,.03) 0%,transparent 60%);}
+.hv-grid{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--w02) 1px,transparent 1px),linear-gradient(90deg,var(--w02) 1px,transparent 1px);
+  background-size:60px 60px;mask-image:radial-gradient(ellipse 100% 100% at 50% 50%,black 10%,transparent 80%);}
+.vip-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gd2);border:1px solid var(--gd3);color:var(--gd);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:1.75rem;width:fit-content;}
+.vip-dot{width:7px;height:7px;border-radius:50%;background:var(--gd);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+h1{font-family:'Syne',sans-serif;font-size:clamp(38px,5vw,72px);font-weight:800;line-height:.95;letter-spacing:-.04em;margin-bottom:1.5rem;max-width:880px;}
+h1 .gr{color:var(--gr);}
+h1 .gd{color:var(--gd);}
+h1 .out{color:transparent;-webkit-text-stroke:1.5px var(--gd);}
+.h-sub{font-size:clamp(15px,1.8vw,19px);color:var(--w4);line-height:1.65;max-width:580px;font-weight:300;margin-bottom:2.5rem;}
+.h-credentials{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:3rem;}
+.cred{display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--w05);border-radius:8px;padding:8px 14px;font-size:13px;font-weight:500;}
+.cred-i{font-size:16px;}
+.hero-plans{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;max-width:800px;}
+.hp{background:var(--s1);padding:1.75rem;position:relative;transition:background .2s;}
+.hp:hover{background:var(--s2);}
+.hp.diamond{background:linear-gradient(135deg,rgba(245,200,66,.06) 0%,var(--s1) 60%);border-right:none;}
+.hp-badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 10px;border-radius:3px;margin-bottom:.75rem;}
+.badge-vip{background:var(--gr2);color:var(--gr);border:1px solid var(--gr3);}
+.badge-diamond{background:var(--gd2);color:var(--gd);border:1px solid var(--gd3);}
+.hp-price{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;line-height:1;letter-spacing:-.03em;margin-bottom:.25rem;}
+.hp-period{font-size:12px;color:var(--w4);margin-bottom:1.25rem;}
+.hp-feat{list-style:none;margin-bottom:1.5rem;}
+.hp-feat li{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--w7);padding:5px 0;border-bottom:1px solid var(--w02);}
+.hp-feat li:last-child{border:none;}
+.hpli-check{flex-shrink:0;font-weight:700;}
+.btn-vip{display:block;text-align:center;border-radius:9px;font-size:13px;font-weight:700;padding:12px;transition:all .15s;letter-spacing:.02em;}
+.btn-gr{background:var(--gr);color:#000;}
+.btn-gr:hover{opacity:.88;}
+.btn-gd{background:var(--gd);color:#000;}
+.btn-gd:hover{opacity:.88;transform:translateY(-1px);}
+
+/* ── SECTION HEADER ── */
+.sh{display:flex;align-items:flex-end;justify-content:space-between;padding:2.5rem 0 1.5rem;border-bottom:1px solid var(--w02);margin-bottom:1.5rem;}
+.sh-tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gd);font-weight:600;margin-bottom:.4rem;}
+.sh-title{font-family:'Syne',sans-serif;font-size:clamp(22px,3vw,38px);font-weight:800;line-height:1.05;letter-spacing:-.03em;}
+.sh-title em{color:var(--gr);font-style:normal;}
+.sh-title b{color:var(--gd);}
+.sh-right{font-size:13px;color:var(--w4);max-width:280px;text-align:right;line-height:1.5;}
+
+/* ── ADVISOR CARD ── */
+.advisor-card{display:grid;grid-template-columns:280px 1fr;gap:1px;background:var(--w02);border:1px solid var(--gd3);border-radius:var(--r2);overflow:hidden;position:relative;}
+.advisor-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gd),transparent);}
+.ac-left{background:linear-gradient(160deg,rgba(245,200,66,.08) 0%,var(--s1) 100%);padding:2rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.75rem;}
+.ac-avatar{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--gd),#c9a227);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:#000;flex-shrink:0;position:relative;}
+.ac-avatar::after{content:'';position:absolute;inset:-3px;border-radius:50%;border:2px solid var(--gd);opacity:.4;}
+.ac-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;}
+.ac-title{font-size:12px;color:var(--gd);font-weight:500;letter-spacing:.04em;}
+.ac-exp{background:var(--gd2);border:1px solid var(--gd3);border-radius:8px;padding:.5rem .75rem;font-size:11px;color:var(--gd);font-weight:600;}
+.ac-stats{display:flex;flex-direction:column;gap:6px;width:100%;}
+.acs{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--w02);font-size:11px;}
+.acs:last-child{border:none;}
+.acs-l{color:var(--w4);}
+.acs-v{font-weight:600;color:var(--gd);}
+.ac-right{background:var(--s1);padding:2rem;}
+.ac-bio{font-size:14px;color:var(--w7);line-height:1.75;margin-bottom:1.5rem;}
+.ac-skills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.5rem;}
+.skill{background:var(--s2);border:1px solid var(--w05);border-radius:8px;padding:.75rem;text-align:center;}
+.skill-i{font-size:18px;margin-bottom:.3rem;}
+.skill-t{font-size:11px;font-weight:500;}
+.skill-s{font-size:10px;color:var(--w4);margin-top:1px;}
+.ac-markets{display:flex;flex-wrap:wrap;gap:6px;}
+.mkt-tag{background:var(--s2);border:1px solid var(--w05);border-radius:6px;padding:4px 10px;font-size:11px;color:var(--w4);}
+.mkt-tag.act{border-color:var(--gr3);color:var(--gr);background:var(--gr2);}
+
+/* ── PLANOS DETALHADOS ── */
+.plans-detail{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;}
+.pd{background:var(--s1);padding:0;}
+.pd.diamond-plan{background:linear-gradient(160deg,rgba(245,200,66,.05) 0%,var(--s1) 50%);}
+.pd-head{padding:2rem 2rem 1.5rem;border-bottom:1px solid var(--w02);}
+.pd-badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:3px;margin-bottom:1rem;}
+.pd-name{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;margin-bottom:.25rem;}
+.pd-tag{font-size:13px;color:var(--w4);margin-bottom:1.25rem;}
+.pd-price-wrap{display:flex;align-items:baseline;gap:.5rem;margin-bottom:.25rem;}
+.pd-price{font-family:'Syne',sans-serif;font-size:56px;font-weight:800;line-height:1;letter-spacing:-.03em;}
+.pd-curr{font-size:18px;font-weight:600;color:var(--w4);}
+.pd-period{font-size:13px;color:var(--w4);margin-bottom:1.5rem;}
+.pd-btn{display:block;text-align:center;border-radius:10px;font-size:14px;font-weight:700;padding:14px;transition:all .15s;letter-spacing:.02em;}
+.pd-body{padding:1.5rem 2rem 2rem;}
+.pd-section{margin-bottom:1.5rem;}
+.pd-sec-title{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:.75rem;}
+.pd-item{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--w02);font-size:13px;color:var(--w7);}
+.pd-item:last-child{border:none;}
+.pdi-icon{font-size:14px;flex-shrink:0;margin-top:1px;}
+.pd-guarantee{background:var(--gr2);border:1px solid var(--gr3);border-radius:10px;padding:1rem;display:flex;gap:10px;align-items:flex-start;margin-top:1.5rem;font-size:12px;color:var(--w7);line-height:1.6;}
+.pd-guarantee.gold{background:var(--gd2);border-color:var(--gd3);}
+
+/* ── COMPARATIVO ── */
+.compare-table{border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;}
+.ct-head{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--w02);}
+.cth{padding:1rem 1.25rem;font-size:12px;font-weight:600;background:var(--s1);}
+.cth.vip{color:var(--gr);}
+.cth.diamond{color:var(--gd);background:rgba(245,200,66,.04);}
+.ct-row{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--w02);}
+.ct-row:last-child{border:none;}
+.ctc{padding:.85rem 1.25rem;font-size:13px;background:var(--s1);}
+.ctc.feat{background:var(--s2);}
+.ctc.diamond-c{background:rgba(245,200,66,.03);}
+.ctc-label{color:var(--w4);}
+.ct-check-g{color:var(--gr);font-weight:700;}
+.ct-check-d{color:var(--gd);font-weight:700;}
+.ct-x{color:var(--w1);}
+
+/* ── COMO FUNCIONA ── */
+.flow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;}
+.flow-step{background:var(--s1);padding:1.5rem;position:relative;transition:background .15s;}
+.flow-step:hover{background:var(--s2);}
+.fs-num{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;color:var(--w02);-webkit-text-stroke:1px var(--w05);line-height:1;margin-bottom:.75rem;}
+.fs-icon{font-size:22px;margin-bottom:.5rem;}
+.fs-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:.4rem;}
+.fs-body{font-size:12px;color:var(--w4);line-height:1.65;}
+
+/* ── SINAIS E RESULTADOS ── */
+.signals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;margin-bottom:1rem;}
+.sg-c{background:var(--s1);padding:1.25rem;position:relative;overflow:hidden;}
+.sg-c::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;}
+.sg-c.win::after{background:var(--gr);}
+.sg-c.loss::after{background:var(--rd);}
+.sg-tag{font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-bottom:.5rem;}
+.sg-asset{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;margin-bottom:.25rem;}
+.sg-dir{font-size:11px;font-weight:600;margin-bottom:.5rem;}
+.sg-pnl{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;line-height:1;}
+.sg-detail{font-size:11px;color:var(--w4);margin-top:.25rem;}
+.sg-date{font-size:10px;color:var(--w4);position:absolute;top:12px;right:12px;}
+.disclaimer{background:var(--s2);border:1px solid var(--w05);border-radius:var(--r);padding:1rem;font-size:11px;color:var(--w4);line-height:1.6;}
+
+/* ── FAQ ── */
+.faq-w{border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;}
+.fq{border-bottom:1px solid var(--w02);cursor:pointer;}
+.fq:last-child{border:none;}
+.fqq{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.25rem;font-size:13px;font-weight:500;transition:color .15s;}
+.fq:hover .fqq{color:var(--gd);}
+.fqi{width:20px;height:20px;border-radius:50%;border:1px solid var(--w1);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--w4);flex-shrink:0;transition:all .3s;}
+.fq.op .fqi{transform:rotate(45deg);border-color:var(--gd);color:var(--gd);}
+.fqa{font-size:12px;color:var(--w4);line-height:1.65;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .25s;}
+.fq.op .fqa{max-height:180px;padding:.6rem 1.25rem;}
+
+/* ── TESTEMUNHOS ── */
+.test-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;}
+.tc{background:var(--s1);padding:1.25rem;position:relative;}
+.tc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;}
+.tc-plan{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:3px;}
+.plan-vip{background:var(--gr2);color:var(--gr);border:1px solid var(--gr3);}
+.plan-diam{background:var(--gd2);color:var(--gd);border:1px solid var(--gd3);}
+.tc-stars{color:var(--gd);font-size:11px;letter-spacing:2px;}
+.tc-txt{font-size:13px;color:var(--w7);line-height:1.7;margin-bottom:1rem;font-style:italic;}
+.tc-auth{display:flex;align-items:center;gap:8px;}
+.tc-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:#000;flex-shrink:0;}
+.tc-name{font-size:12px;font-weight:600;}
+.tc-loc{font-size:10px;color:var(--w4);}
+
+/* ── CTA FINAL ── */
+.cta-final{background:linear-gradient(135deg,rgba(245,200,66,.06) 0%,rgba(0,255,148,.04) 100%);border:1px solid var(--gd3);border-radius:20px;padding:3rem;text-align:center;position:relative;overflow:hidden;}
+.cta-final::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gd),var(--gr),transparent);}
+.cta-title{font-family:'Syne',sans-serif;font-size:clamp(24px,4vw,48px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin-bottom:1rem;}
+.cta-title em{color:var(--gd);font-style:normal;}
+.cta-sub{font-size:15px;color:var(--w4);max-width:520px;margin:0 auto 2.5rem;line-height:1.65;}
+.cta-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;}
+.cta-trust{display:flex;justify-content:center;gap:2rem;margin-top:1.5rem;flex-wrap:wrap;}
+.ct-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--w4);}
+.ct-item span{color:var(--gr);}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--w02);padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;}
+.f-logo{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;letter-spacing:-.02em;}
+.f-logo b{color:var(--gr);}
+.f-copy{font-size:11px;color:var(--w4);}
+.f-copy a{color:var(--gd);}
+.f-links{display:flex;gap:1rem;}
+.f-links a{font-size:11px;color:var(--w4);transition:color .15s;}
+.f-links a:hover{color:var(--w);}
+
+/* ── STICKY CTA ── */
+.sticky-cta{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(3,3,3,.95);backdrop-filter:blur(12px);border-top:1px solid var(--w02);padding:.75rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;transform:translateY(100%);transition:transform .3s;}
+.sticky-cta.show{transform:translateY(0);}
+.sc-left{display:flex;flex-direction:column;gap:2px;}
+.sc-label{font-size:10px;color:var(--w4);letter-spacing:.06em;}
+.sc-price{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--gd);}
+.sc-btns{display:flex;gap:8px;}
+.sc-btn{font-size:12px;font-weight:700;padding:9px 20px;border-radius:7px;white-space:nowrap;transition:opacity .15s;}
+.sc-btn:hover{opacity:.88;}
+
+@media(max-width:1024px){
+  .hero-plans,.advisor-card,.plans-detail,.flow-grid,.signals-grid{grid-template-columns:1fr;}
+  .ac-skills{grid-template-columns:repeat(2,1fr);}
+  .test-g{grid-template-columns:1fr 1fr;}
+  .compare-table .ct-head,.compare-table .ct-row{grid-template-columns:1fr 1fr 1fr;}
+}
+@media(max-width:640px){
+  .wrap{padding:0 1rem;}
+  .test-g{grid-template-columns:1fr;}
+  .cta-btns{flex-direction:column;align-items:center;}
+  .sticky-cta{flex-direction:column;text-align:center;}
+  nav .nav-back{display:none;}
+  .advisor-card{grid-template-columns:1fr;}
+  .ac-skills{grid-template-columns:repeat(3,1fr);}
+  .compare-table .ct-head,.compare-table .ct-row{font-size:11px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker"><div class="tk" id="tk"></div></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Activo<b>.</b><span>VIP</span></div>
+  <div class="nav-right">
+    <a href="activo-site-v5.html" class="nav-back">← Voltar ao site</a>
+    <a href="#planos" class="nav-cta">Entrar agora →</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- HERO -->
+<section class="sec">
+<div class="hero-vip">
+  <div class="hv-bg"></div><div class="hv-grid"></div>
+  <div class="vip-badge"><span class="vip-dot"></span>Acesso exclusivo · Vagas limitadas</div>
+  <h1>Investe no mercado<br/>internacional com um<br/><span class="gd">especialista</span> ao <span class="out">teu lado.</span></h1>
+  <p class="h-sub">Mais de 18 anos de experiência no mercado financeiro. Mentoria exclusiva, sinais em tempo real e gestão de capital directa — para quem quer resultados reais com total segurança.</p>
+  <div class="h-credentials">
+    <div class="cred"><span class="cred-i">📅</span>+18 anos de experiência</div>
+    <div class="cred"><span class="cred-i">🌍</span>Mercados internacionais</div>
+    <div class="cred"><span class="cred-i">📊</span>Sinais e análises diárias</div>
+    <div class="cred"><span class="cred-i">🔒</span>Gestão de capital segura</div>
+    <div class="cred"><span class="cred-i">👥</span>Grupo exclusivo VIP</div>
+  </div>
+  <div class="hero-plans" id="planos">
+    <div class="hp">
+      <div class="hp-badge badge-vip">Mentoria VIP</div>
+      <div class="hp-price" style="color:var(--gr);">497<span style="font-size:20px;color:var(--w4);">€</span></div>
+      <div class="hp-period">Acesso mensal · Mentoria exclusiva</div>
+      <ul class="hp-feat">
+        <li><span class="hpli-check" style="color:var(--gr);">✓</span>Mentoria exclusiva com assessor especializado</li>
+        <li><span class="hpli-check" style="color:var(--gr);">✓</span>Sinais e entradas no mercado internacional</li>
+        <li><span class="hpli-check" style="color:var(--gr);">✓</span>Acompanhamento das operações em tempo real</li>
+        <li><span class="hpli-check" style="color:var(--gr);">✓</span>Grupo VIP exclusivo no Telegram</li>
+        <li><span class="hpli-check" style="color:var(--gr);">✓</span>Análises semanais de mercado</li>
+        <li><span class="hpli-check" style="color:var(--gr);">✓</span>Construção do teu portfólio personalizado</li>
+      </ul>
+      <a href="#contacto-vip" class="btn-vip btn-gr">Quero a Mentoria VIP →</a>
+    </div>
+    <div class="hp diamond">
+      <div style="position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--gd);color:#000;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 14px;border-radius:0 0 7px 7px;">💎 Mais exclusivo</div>
+      <div class="hp-badge badge-diamond" style="margin-top:.75rem;">Licença Diamante</div>
+      <div class="hp-price" style="color:var(--gd);">997<span style="font-size:20px;color:var(--w4);">€</span></div>
+      <div class="hp-period">Acesso mensal · Gestão directa + Mentoria</div>
+      <ul class="hp-feat">
+        <li><span class="hpli-check" style="color:var(--gd);">💎</span>Gestão de capital directa pelo assessor</li>
+        <li><span class="hpli-check" style="color:var(--gd);">💎</span>Operações realizadas directamente para ti</li>
+        <li><span class="hpli-check" style="color:var(--gd);">💎</span>Mentoria 5 dias por semana — segunda a sexta</li>
+        <li><span class="hpli-check" style="color:var(--gd);">💎</span>Grupo Diamante ultra-exclusivo</li>
+        <li><span class="hpli-check" style="color:var(--gd);">💎</span>Acesso prioritário a oportunidades de mercado</li>
+        <li><span class="hpli-check" style="color:var(--gd);">💎</span>Relatório mensal de desempenho detalhado</li>
+        <li><span class="hpli-check" style="color:var(--gd);">💎</span>Suporte directo via WhatsApp/Telegram</li>
+      </ul>
+      <a href="#contacto-vip" class="btn-vip btn-gd">Quero a Licença Diamante 💎</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- O ASSESSOR -->
+<section class="sec" id="assessor">
+  <div class="sh">
+    <div><div class="sh-tag">O Especialista</div><div class="sh-title">Quem vai estar ao<br/><b>teu lado.</b></div></div>
+    <div class="sh-right">+18 anos nos mercados financeiros internacionais. Do forex ao S&P 500, do ouro às commodities.</div>
+  </div>
+  <div class="advisor-card">
+    <div class="ac-left">
+      <div class="ac-avatar">D</div>
+      <div class="ac-name">Diego</div>
+      <div class="ac-title">Assessor Financeiro Sénior</div>
+      <div class="ac-exp">+18 anos de experiência</div>
+      <div class="ac-stats">
+        <div class="acs"><span class="acs-l">Mercados operados</span><span class="acs-v">+15</span></div>
+        <div class="acs"><span class="acs-l">Clientes acompanhados</span><span class="acs-v">+500</span></div>
+        <div class="acs"><span class="acs-l">Taxa de satisfação</span><span class="acs-v">97%</span></div>
+        <div class="acs"><span class="acs-l">Dias/semana disponível</span><span class="acs-v">5 dias</span></div>
+        <div class="acs"><span class="acs-l">Resposta média</span><span class="acs-v">&lt;2 horas</span></div>
+      </div>
+    </div>
+    <div class="ac-right">
+      <p class="ac-bio">Com mais de 18 anos de experiência nos mercados financeiros internacionais, acompanhei centenas de investidores — desde iniciantes que nunca tinham investido até profissionais a gerir carteiras de seis dígitos.<br/><br/>A minha abordagem é simples: disciplina de gestão de risco, leitura técnica e fundamental do mercado americano, e foco total nos resultados do cliente. Opero com a mesma metodologia que os melhores traders institucionais usam — adaptada à realidade do investidor individual.<br/><br/>Na Licença Diamante, não te ensino apenas — faço as operações directamente com o teu capital, com total transparência e relatórios em tempo real. O teu dinheiro nunca sai da tua conta. Eu apenas indico, analiso e executo com a tua autorização.</p>
+      <div class="ac-skills">
+        <div class="skill"><div class="skill-i">📈</div><div class="skill-t">Análise Técnica</div><div class="skill-s">18 anos</div></div>
+        <div class="skill"><div class="skill-i">🌍</div><div class="skill-t">Forex & Índices</div><div class="skill-s">Especialidade</div></div>
+        <div class="skill"><div class="skill-i">🥇</div><div class="skill-t">Commodities</div><div class="skill-s">Ouro · Petróleo</div></div>
+        <div class="skill"><div class="skill-i">⚡</div><div class="skill-t">Gestão de Risco</div><div class="skill-s">Metodologia própria</div></div>
+        <div class="skill"><div class="skill-i">🇺🇸</div><div class="skill-t">Mercado USA</div><div class="skill-s">S&P · NASDAQ</div></div>
+        <div class="skill"><div class="skill-i">🧠</div><div class="skill-t">Psicologia</div><div class="skill-s">Trading mental</div></div>
+      </div>
+      <div class="ac-markets">
+        <span class="mkt-tag act">S&P 500</span>
+        <span class="mkt-tag act">NASDAQ</span>
+        <span class="mkt-tag act">Dow Jones</span>
+        <span class="mkt-tag act">Ouro XAU/USD</span>
+        <span class="mkt-tag act">Petróleo WTI</span>
+        <span class="mkt-tag">EUR/USD</span>
+        <span class="mkt-tag">GBP/USD</span>
+        <span class="mkt-tag">Bitcoin</span>
+        <span class="mkt-tag">Prata</span>
+        <span class="mkt-tag">Futuros USA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS DETALHADOS -->
+<section class="sec" id="planos-detalhe">
+  <div class="sh">
+    <div><div class="sh-tag">Planos</div><div class="sh-title">Tudo o que está<br/><em>incluído.</em></div></div>
+    <div class="sh-right">Cada plano foi construído para um perfil específico. Escolhe o que faz mais sentido para ti.</div>
+  </div>
+  <div class="plans-detail">
+    <!-- MENTORIA VIP -->
+    <div class="pd">
+      <div class="pd-head">
+        <div class="pd-badge badge-vip">Mentoria VIP</div>
+        <div class="pd-name">Plano VIP</div>
+        <div class="pd-tag">Para quem quer aprender a operar com acompanhamento profissional</div>
+        <div class="pd-price-wrap"><span class="pd-curr">€</span><span class="pd-price" style="color:var(--gr);">497</span></div>
+        <div class="pd-period">por mês · Cancelas quando quiseres</div>
+        <a href="#contacto-vip" class="pd-btn btn-gr">Entrar no plano VIP →</a>
+      </div>
+      <div class="pd-body">
+        <div class="pd-section">
+          <div class="pd-sec-title" style="color:var(--gr);">📊 Sinais & Análises</div>
+          <div class="pd-item"><span class="pdi-icon">✓</span>Sinais diários de entrada no mercado (S&P 500, Nasdaq, Ouro, Petróleo)</div>
+          <div class="pd-item"><span class="pdi-icon">✓</span>Análise técnica e fundamental diária antes da abertura do mercado americano</div>
+          <div class="pd-item"><span class="pdi-icon">✓</span>Alertas de oportunidades em tempo real via Telegram</div>
+          <div class="pd-item"><span class="pdi-icon">✓</span>Níveis de entrada, stop-loss e take-profit definidos em cada sinal</div>
+        </div>
+        <div class="pd-section">
+          <div class="pd-sec-title" style="color:var(--gr);">🎓 Mentoria</div>
+          <div class="pd-item"><span class="pdi-icon">✓</span>Sessão semanal de mentoria ao vivo (zoom/meet)</div>
+          <div class="pd-item"><span class="pdi-icon">✓</span>Construção do teu portfólio personalizado do zero</div>
+          <div class="pd-item"><span class="pdi-icon">✓</span>Módulos de formação: análise técnica, gestão de risco, psicologia de trading</div>
+          <div class="pd-item"><span class="pdi-icon">✓</span>Revisão mensal do portfólio e ajustes estratégicos</div>
+        </div>
+        <div class="pd-section">
+          <div class="pd-sec-title" style="color:var(--gr);">👥 Comunidade</div>
+          <div class="pd-item"><span class="pdi-icon">✓</span>Acesso ao grupo VIP exclusivo no Telegram</div>
+          <div class="pd-item"><span class="pdi-icon">✓</span>Dúvidas respondidas directamente pelo assessor</div>
+          <div class="pd-item"><span class="pdi-icon">✓</span>Partilha de análises e ideias com outros membros VIP</div>
+        </div>
+        <div class="pd-guarantee">
+          <span style="font-size:18px;">🛡</span>
+          <div><strong>Garantia 7 dias:</strong> Se nos primeiros 7 dias não ficares satisfeito com o nível de acompanhamento, devolvemos o valor integralmente. Sem perguntas.</div>
+        </div>
+      </div>
+    </div>
+    <!-- LICENÇA DIAMANTE -->
+    <div class="pd diamond-plan">
+      <div class="pd-head" style="border-bottom-color:rgba(245,200,66,.15);">
+        <div class="pd-badge badge-diamond">💎 Licença Diamante</div>
+        <div class="pd-name" style="color:var(--gd);">Plano Diamante</div>
+        <div class="pd-tag">Para quem quer que o assessor faça as operações directamente</div>
+        <div class="pd-price-wrap"><span class="pd-curr">€</span><span class="pd-price" style="color:var(--gd);">997</span></div>
+        <div class="pd-period">por mês · Gestão directa + Mentoria completa</div>
+        <a href="#contacto-vip" class="pd-btn btn-gd">Entrar no Diamante 💎</a>
+      </div>
+      <div class="pd-body">
+        <div class="pd-section">
+          <div class="pd-sec-title" style="color:var(--gd);">💎 Gestão de Capital Directa</div>
+          <div class="pd-item"><span class="pdi-icon" style="color:var(--gd);">💎</span>Assessor executa as operações directamente para ti (com a tua autorização)</div>
+          <div class="pd-item"><span class="pdi-icon" style="color:var(--gd);">💎</span>O teu capital permanece sempre na tua conta — total segurança e controlo</div>
+          <div class="pd-item"><span class="pdi-icon" style="color:var(--gd);">💎</span>Gestão activa do portfólio 5 dias por semana (segunda a sexta)</div>
+          <div class="pd-item"><span class="pdi-icon" style="color:var(--gd);">💎</span>Relatório diário de operações e posições abertas</div>
+          <div class="pd-item"><span class="pdi-icon" style="color:var(--gd);">💎</span>Relatório mensal completo de desempenho com métricas detalhadas</div>
+        </div>
+        <div class="pd-section">
+          <div class="pd-sec-title" style="color:var(--gd);">🎓 Mentoria Premium 5x/semana</div>
+          <div class="pd-item"><span class="pdi-icon" style="color:var(--gd);">💎</span>Sessões de mentoria segunda a sexta — acompanhamento diário</div>
+          <div class="pd-item"><span class="pdi-icon" style="color:var(--gd);">💎</span>Acesso directo via WhatsApp para dúvidas urgentes</div>
+          <div class="pd-item"><span class="pdi-icon" style="color:var(--gd);">💎</span>Análise personalizada da tua situação financeira antes de cada operação</div>
+          <div class="pd-item"><span class="pdi-icon" style="color:var(--gd);">💎</span>Formação avançada em análise técnica e institucional</div>
+        </div>
+        <div class="pd-section">
+          <div class="pd-sec-title" style="color:var(--gd);">👑 Grupo Diamante Exclusivo</div>
+          <div class="pd-item"><span class="pdi-icon" style="color:var(--gd);">💎</span>Grupo ultra-exclusivo com membros Diamante seleccionados</div>
+          <div class="pd-item"><span class="pdi-icon" style="color:var(--gd);">💎</span>Primeiro acesso a oportunidades identificadas pelo assessor</div>
+          <div class="pd-item"><span class="pdi-icon" style="color:var(--gd);">💎</span>Conteúdo exclusivo não partilhado com o plano VIP</div>
+          <div class="pd-item"><span class="pdi-icon" style="color:var(--gd);">💎</span>Acesso prioritário a novas estratégias e mercados</div>
+        </div>
+        <div class="pd-guarantee gold">
+          <span style="font-size:18px;">💎</span>
+          <div><strong style="color:var(--gd)">Garantia Diamante 14 dias:</strong> Se nos primeiros 14 dias não vires o nível de profissionalismo e dedicação que prometemos, devolvemos o valor na totalidade. Sem excepções.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARATIVO -->
+<section class="sec">
+  <div class="sh">
+    <div><div class="sh-tag">Comparativo</div><div class="sh-title">VIP vs Diamante —<br/><em>qual é o certo para ti?</em></div></div>
+  </div>
+  <div class="compare-table">
+    <div class="ct-head">
+      <div class="cth">Funcionalidade</div>
+      <div class="cth vip">✦ Mentoria VIP — €497/mês</div>
+      <div class="cth diamond">💎 Licença Diamante — €997/mês</div>
+    </div>
+    <div class="ct-row"><div class="ctc ctc-label">Sinais de mercado diários</div><div class="ctc feat"><span class="ct-check-g">✓</span></div><div class="ctc diamond-c"><span class="ct-check-d">✓</span></div></div>
+    <div class="ct-row"><div class="ctc ctc-label">Análise técnica diária</div><div class="ctc feat"><span class="ct-check-g">✓</span></div><div class="ctc diamond-c"><span class="ct-check-d">✓</span></div></div>
+    <div class="ct-row"><div class="ctc ctc-label">Grupo exclusivo Telegram</div><div class="ctc feat"><span class="ct-check-g">VIP</span></div><div class="ctc diamond-c"><span class="ct-check-d">Diamante 💎</span></div></div>
+    <div class="ct-row"><div class="ctc ctc-label">Sessões de mentoria/semana</div><div class="ctc feat"><span class="ct-check-g">1x/semana</span></div><div class="ctc diamond-c"><span class="ct-check-d">5x/semana</span></div></div>
+    <div class="ct-row"><div class="ctc ctc-label">Construção do portfólio</div><div class="ctc feat"><span class="ct-check-g">✓</span></div><div class="ctc diamond-c"><span class="ct-check-d">✓ Avançado</span></div></div>
+    <div class="ct-row"><div class="ctc ctc-label">Gestão de capital directa</div><div class="ctc feat"><span class="ct-x">—</span></div><div class="ctc diamond-c"><span class="ct-check-d">✓ Exclusivo</span></div></div>
+    <div class="ct-row"><div class="ctc ctc-label">Operações executadas pelo assessor</div><div class="ctc feat"><span class="ct-x">—</span></div><div class="ctc diamond-c"><span class="ct-check-d">✓ Exclusivo</span></div></div>
+    <div class="ct-row"><div class="ctc ctc-label">Relatório diário de operações</div><div class="ctc feat"><span class="ct-x">—</span></div><div class="ctc diamond-c"><span class="ct-check-d">✓ Exclusivo</span></div></div>
+    <div class="ct-row"><div class="ctc ctc-label">Acesso WhatsApp directo</div><div class="ctc feat"><span class="ct-x">—</span></div><div class="ctc diamond-c"><span class="ct-check-d">✓ Exclusivo</span></div></div>
+    <div class="ct-row"><div class="ctc ctc-label">Relatório mensal detalhado</div><div class="ctc feat"><span class="ct-check-g">Básico</span></div><div class="ctc diamond-c"><span class="ct-check-d">Completo</span></div></div>
+    <div class="ct-row"><div class="ctc ctc-label">Garantia de devolução</div><div class="ctc feat"><span class="ct-check-g">7 dias</span></div><div class="ctc diamond-c"><span class="ct-check-d">14 dias</span></div></div>
+    <div class="ct-row"><div class="ctc ctc-label">Ideal para</div><div class="ctc feat" style="font-size:12px;color:var(--gr);">Aprender a operar de forma autónoma</div><div class="ctc diamond-c" style="font-size:12px;color:var(--gd);">Quem quer resultados sem aprender tudo</div></div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="sec">
+  <div class="sh">
+    <div><div class="sh-tag">Processo</div><div class="sh-title">Como funciona<br/><em>a partir de hoje.</em></div></div>
+  </div>
+  <div class="flow-grid">
+    <div class="flow-step"><div class="fs-num">01</div><div class="fs-icon">📋</div><div class="fs-title">Candidatura</div><div class="fs-body">Preenches o formulário abaixo com os teus dados e objectivos. Recebemos e analisamos o teu perfil antes de confirmar o acesso.</div></div>
+    <div class="flow-step"><div class="fs-num">02</div><div class="fs-icon">📞</div><div class="fs-title">Chamada de onboarding</div><div class="fs-body">Sessão inicial de 30 minutos para entender a tua situação financeira, definir objectivos e configurar as ferramentas necessárias.</div></div>
+    <div class="flow-step"><div class="fs-num">03</div><div class="fs-icon">🚀</div><div class="fs-title">Activação imediata</div><div class="fs-body">Acesso imediato ao grupo Telegram, primeiro sinal e início da mentoria. Em menos de 24 horas estás operacional.</div></div>
+    <div class="flow-step"><div class="fs-num">04</div><div class="fs-icon">📈</div><div class="fs-title">Acompanhamento contínuo</div><div class="fs-body">Sinais diários, mentoria, análises e — no plano Diamante — operações directas. Dia após dia, semana após semana.</div></div>
+  </div>
+</section>
+
+<!-- EXEMPLOS DE SINAIS -->
+<section class="sec">
+  <div class="sh">
+    <div><div class="sh-tag">Exemplos de sinais</div><div class="sh-title">O tipo de operações<br/><em>que identificamos.</em></div></div>
+    <div class="sh-right">Exemplos ilustrativos do tipo de sinais partilhados no grupo. Resultados passados não garantem resultados futuros.</div>
+  </div>
+  <div class="signals-grid">
+    <div class="sg-c win"><div class="sg-date">Jan 2026</div><div class="sg-tag" style="color:var(--gr);">S&P 500 · LONG</div><div class="sg-asset">SPY ETF</div><div class="sg-dir" style="color:var(--gr);">▲ Compra</div><div class="sg-pnl" style="color:var(--gr);">+4,8%</div><div class="sg-detail">Entrada: 5.420 · SL: 5.380 · TP: 5.680</div></div>
+    <div class="sg-c win"><div class="sg-date">Fev 2026</div><div class="sg-tag" style="color:var(--gd);">Ouro · LONG</div><div class="sg-asset">XAU/USD</div><div class="sg-dir" style="color:var(--gd);">▲ Compra</div><div class="sg-pnl" style="color:var(--gd);">+6,2%</div><div class="sg-detail">Entrada: 2.820 · SL: 2.780 · TP: 3.100</div></div>
+    <div class="sg-c win"><div class="sg-date">Fev 2026</div><div class="sg-tag" style="color:var(--bl);">NASDAQ · LONG</div><div class="sg-asset">QQQ ETF</div><div class="sg-dir" style="color:var(--bl);">▲ Compra</div><div class="sg-pnl" style="color:var(--bl);">+3,1%</div><div class="sg-detail">Entrada: 18.200 · SL: 17.900 · TP: 19.000</div></div>
+    <div class="sg-c win"><div class="sg-date">Mar 2026</div><div class="sg-tag" style="color:var(--or);">Petróleo · LONG</div><div class="sg-asset">WTI Crude</div><div class="sg-dir" style="color:var(--or);">▲ Compra</div><div class="sg-pnl" style="color:var(--or);">+8,4%</div><div class="sg-detail">Entrada: 82,00 · SL: 79,00 · TP: 90,00</div></div>
+    <div class="sg-c win"><div class="sg-date">Mar 2026</div><div class="sg-tag" style="color:var(--gr);">NVIDIA · LONG</div><div class="sg-asset">NVDA Stock</div><div class="sg-dir" style="color:var(--gr);">▲ Compra</div><div class="sg-pnl" style="color:var(--gr);">+12,3%</div><div class="sg-detail">Entrada: 790 · SL: 760 · TP: 920</div></div>
+    <div class="sg-c loss"><div class="sg-date">Jan 2026</div><div class="sg-tag" style="color:var(--rd);">EUR/USD · SHORT</div><div class="sg-asset">EUR/USD</div><div class="sg-dir" style="color:var(--rd);">▼ Venda</div><div class="sg-pnl" style="color:var(--rd);">−1,2%</div><div class="sg-detail">Stop activado · Gestão de risco executada</div></div>
+  </div>
+  <div class="disclaimer">⚠️ <strong>Aviso de risco importante:</strong> Os exemplos acima são ilustrativos e baseados em operações históricas. Investir nos mercados financeiros envolve risco de perda de capital. Resultados passados não garantem resultados futuros. A gestão de capital e os sinais fornecidos têm fins educativos e informativos. Nunca invistas capital que não possas perder. A Activo não é uma entidade regulada pela CMVM para gestão de activos de terceiros.</div>
+</section>
+
+<!-- TESTEMUNHOS VIP -->
+<section class="sec">
+  <div class="sh">
+    <div><div class="sh-tag">Resultados dos membros</div><div class="sh-title">O que dizem os nossos<br/><em>membros VIP e Diamante.</em></div></div>
+  </div>
+  <div class="test-g">
+    <div class="tc">
+      <div class="tc-top"><div class="tc-plan plan-diam">💎 Diamante</div><div class="tc-stars">★★★★★</div></div>
+      <div class="tc-txt">Em 3 meses com o plano Diamante, o meu portfólio cresceu de forma consistente. O Diego faz as operações com total transparência — vejo tudo em tempo real. É como ter um gestor de fundo pessoal.</div>
+      <div class="tc-auth"><div class="tc-av" style="background:var(--gd);color:#000;">PC</div><div><div class="tc-name">Paulo C.</div><div class="tc-loc">Lisboa · Empresário · 48 anos</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-top"><div class="tc-plan plan-vip">✦ VIP</div><div class="tc-stars">★★★★★</div></div>
+      <div class="tc-txt">Os sinais do grupo VIP são precisos e bem explicados. Aprendo algo novo todos os dias — análise técnica, gestão de risco, psicologia. Em 2 meses já opero com confiança no S&P 500 de forma autónoma.</div>
+      <div class="tc-auth"><div class="tc-av" style="background:var(--gr);color:#000;">TF</div><div><div class="tc-name">Tiago F.</div><div class="tc-loc">Porto · Engenheiro · 36 anos</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-top"><div class="tc-plan plan-diam">💎 Diamante</div><div class="tc-stars">★★★★★</div></div>
+      <div class="tc-txt">Estava cético no início. Mas a metodologia é sólida — stop-loss sempre definido, gestão de risco rigorosa, transparência total. O relatório mensal mostra cada operação ao pormenor. Renovei pelo 4.º mês consecutivo.</div>
+      <div class="tc-auth"><div class="tc-av" style="background:var(--bl);color:#fff;">MR</div><div><div class="tc-name">Miguel R.</div><div class="tc-loc">Braga · Médico · 44 anos</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-top"><div class="tc-plan plan-vip">✦ VIP</div><div class="tc-stars">★★★★★</div></div>
+      <div class="tc-txt">O que mais me surpreendeu foi a disponibilidade. Tenho dúvidas, pergunto no grupo, e a resposta vem em menos de 2 horas. É mentoria a sério, não um PDF enviado por email e boa sorte.</div>
+      <div class="tc-auth"><div class="tc-av" style="background:var(--or);color:#000;">AB</div><div><div class="tc-name">Ana B.</div><div class="tc-loc">Coimbra · Contabilista · 31 anos</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-top"><div class="tc-plan plan-diam">💎 Diamante</div><div class="tc-stars">★★★★★</div></div>
+      <div class="tc-txt">Sou brasileiro em Portugal e não tinha tempo para operar sozinho. Com o Diamante, o Diego gere o meu capital enquanto eu trabalho. Os resultados falam por si. Recomendo sem hesitar.</div>
+      <div class="tc-auth"><div class="tc-av" style="background:var(--gd);color:#000;">LS</div><div><div class="tc-name">Lucas S.</div><div class="tc-loc">Lisboa · Gestor · 39 anos</div></div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-top"><div class="tc-plan plan-vip">✦ VIP</div><div class="tc-stars">★★★★★</div></div>
+      <div class="tc-txt">Em 18 anos de carreira nunca vi um profissional com tanta paciência para explicar. Aprendi mais em 1 mês de mentoria VIP do que em 2 anos a ver vídeos no YouTube sobre trading.</div>
+      <div class="tc-auth"><div class="tc-av" style="background:var(--rd);color:#fff;">CR</div><div><div class="tc-name">Carlos R.</div><div class="tc-loc">Porto · Comercial · 52 anos</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ VIP -->
+<section class="sec" id="faq-vip">
+  <div class="sh">
+    <div><div class="sh-tag">FAQ</div><div class="sh-title">Perguntas <em>frequentes.</em></div></div>
+  </div>
+  <div class="faq-w">
+    <div class="fq" onclick="tfq(this)"><div class="fqq">O meu dinheiro fica em segurança? <span class="fqi">+</span></div><div class="fqa">Sim. O teu capital permanece sempre na tua conta na corretora (XTB, DEGIRO, Interactive Brokers, etc.). A Activo nunca tem acesso directo aos teus fundos. Na Licença Diamante, o assessor indica as operações e tu autorizas — ou, em modalidade avançada, operas numa conta que controlas a 100%.</div></div>
+    <div class="fq" onclick="tfq(this)"><div class="fqq">Quanto capital preciso de ter para começar? <span class="fqi">+</span></div><div class="fqa">Para o Plano VIP recomendamos um mínimo de €1.000 em conta para operar os sinais de forma eficaz. Para a Licença Diamante, o mínimo recomendado é €3.000-€5.000 para que a gestão de capital faça sentido financeiramente. Com valores abaixo, as comissões das operações consumem uma parte significativa dos ganhos.</div></div>
+    <div class="fq" onclick="tfq(this)"><div class="fqq">Posso cancelar quando quiser? <span class="fqi">+</span></div><div class="fqa">Sim. Ambos os planos são mensais e podes cancelar a qualquer momento antes da renovação, sem penalizações. Além disso, tens garantia de devolução de 7 dias (VIP) e 14 dias (Diamante) se não ficares satisfeito.</div></div>
+    <div class="fq" onclick="tfq(this)"><div class="fqq">Qual a diferença prática entre VIP e Diamante? <span class="fqi">+</span></div><div class="fqa">No VIP, aprendes a operar — recebes os sinais, a análise e a mentoria, e executas as operações tu próprio. No Diamante, o assessor executa as operações directamente com a tua autorização, e a mentoria é 5 dias por semana em vez de 1. O Diamante é ideal para quem não tem tempo ou quer delegar a execução a um profissional.</div></div>
+    <div class="fq" onclick="tfq(this)"><div class="fqq">Em que mercados vão operar? <span class="fqi">+</span></div><div class="fqa">Foco principal no mercado americano: S&P 500, Dow Jones, NASDAQ 100, ações tech (NVIDIA, Apple, Microsoft), ouro (XAU/USD), petróleo WTI e prata. Pontualmente também EUR/USD e outros pares forex quando surgem oportunidades claras.</div></div>
+    <div class="fq" onclick="tfq(this)"><div class="fqq">Qual a corretora recomendada para os membros? <span class="fqi">+</span></div><div class="fqa">Para o plano VIP e iniciantes: XTB ou Trading212 (sem comissões, fáceis de usar). Para o plano Diamante e volume maior: Interactive Brokers ou DEGIRO. Ajudamos no processo de abertura de conta como parte do onboarding.</div></div>
+    <div class="fq" onclick="tfq(this)"><div class="fqq">Isto é garantia de lucro? <span class="fqi">+</span></div><div class="fqa">Não. Nenhum investimento ou serviço financeiro pode garantir lucros. O que garantimos é profissionalismo, metodologia rigorosa de gestão de risco, transparência total e acompanhamento dedicado. Como qualquer operação nos mercados, existe sempre risco de perda — por isso nunca invistas capital que não possas perder.</div></div>
+  </div>
+</section>
+
+<!-- FORMULÁRIO DE CANDIDATURA -->
+<section class="sec" id="contacto-vip">
+  <div class="sh">
+    <div><div class="sh-tag">Candidatura</div><div class="sh-title">Garante o teu lugar<br/><b>agora.</b></div></div>
+    <div class="sh-right">Vagas limitadas por mês para garantir a qualidade do acompanhamento. Preenche o formulário e entraremos em contacto em menos de 24 horas.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--w02);border:1px solid var(--w02);border-radius:var(--r2);overflow:hidden;">
+    <div style="background:var(--s1);padding:2rem;">
+      <div style="font-family:Syne,sans-serif;font-size:18px;font-weight:700;margin-bottom:1.25rem;">Formulário de candidatura</div>
+      <div style="margin-bottom:.75rem;"><label style="font-size:11px;color:var(--w4);display:block;margin-bottom:5px;">Nome completo</label><input type="text" id="vName" placeholder="Ex: João Silva" style="width:100%;background:var(--bg);border:1px solid var(--w05);border-radius:8px;padding:10px 13px;color:var(--w);font-size:13px;font-family:Inter,sans-serif;outline:none;"/></div>
+      <div style="margin-bottom:.75rem;"><label style="font-size:11px;color:var(--w4);display:block;margin-bottom:5px;">Email</label><input type="email" id="vEmail" placeholder="joao@email.com" style="width:100%;background:var(--bg);border:1px solid var(--w05);border-radius:8px;padding:10px 13px;color:var(--w);font-size:13px;font-family:Inter,sans-serif;outline:none;"/></div>
+      <div style="margin-bottom:.75rem;"><label style="font-size:11px;color:var(--w4);display:block;margin-bottom:5px;">WhatsApp / Telefone</label><input type="text" id="vPhone" placeholder="+351 9XX XXX XXX" style="width:100%;background:var(--bg);border:1px solid var(--w05);border-radius:8px;padding:10px 13px;color:var(--w);font-size:13px;font-family:Inter,sans-serif;outline:none;"/></div>
+      <div style="margin-bottom:.75rem;"><label style="font-size:11px;color:var(--w4);display:block;margin-bottom:5px;">Plano de interesse</label>
+        <select id="vPlan" style="width:100%;background:var(--bg);border:1px solid var(--w05);border-radius:8px;padding:10px 13px;color:var(--w);font-size:13px;font-family:Inter,sans-serif;outline:none;appearance:none;cursor:pointer;">
+          <option value="">Selecciona o plano</option>
+          <option value="vip">✦ Mentoria VIP — €497/mês</option>
+          <option value="diamond">💎 Licença Diamante — €997/mês</option>
+          <option value="undecided">Ainda não sei — quero falar primeiro</option>
+        </select>
+      </div>
+      <div style="margin-bottom:.75rem;"><label style="font-size:11px;color:var(--w4);display:block;margin-bottom:5px;">Capital disponível para investir</label>
+        <select id="vCapital" style="width:100%;background:var(--bg);border:1px solid var(--w05);border-radius:8px;padding:10px 13px;color:var(--w);font-size:13px;font-family:Inter,sans-serif;outline:none;appearance:none;cursor:pointer;">
+          <option value="">Selecciona o valor</option>
+          <option value="1k5k">€1.000 a €5.000</option>
+          <option value="5k15k">€5.000 a €15.000</option>
+          <option value="15k50k">€15.000 a €50.000</option>
+          <option value="50k+">Mais de €50.000</option>
+        </select>
+      </div>
+      <div style="margin-bottom:.75rem;"><label style="font-size:11px;color:var(--w4);display:block;margin-bottom:5px;">Mensagem (opcional)</label><textarea id="vMsg" placeholder="Conta-nos brevemente a tua situação actual e objectivos..." style="width:100%;background:var(--bg);border:1px solid var(--w05);border-radius:8px;padding:10px 13px;color:var(--w);font-size:13px;font-family:Inter,sans-serif;outline:none;resize:vertical;min-height:80px;"></textarea></div>
+      <button onclick="sendApp()" style="width:100%;background:var(--gd);color:#000;border:none;border-radius:8px;padding:13px;font-size:14px;font-weight:700;cursor:pointer;font-family:Inter,sans-serif;transition:opacity .15s;" onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">Enviar candidatura →</button>
+      <div style="font-size:11px;color:var(--w4);text-align:center;margin-top:.6rem;">Resposta em menos de 24 horas · activoinvesting@gmail.com</div>
+    </div>
+    <div style="background:linear-gradient(160deg,rgba(245,200,66,.06) 0%,var(--s2) 100%);padding:2rem;display:flex;flex-direction:column;justify-content:space-between;">
+      <div>
+        <div style="font-family:Syne,sans-serif;font-size:18px;font-weight:700;color:var(--gd);margin-bottom:1.25rem;">O que acontece a seguir</div>
+        <div style="display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem;">
+          <div style="display:flex;gap:12px;align-items:flex-start;padding:.75rem;background:var(--s1);border:1px solid var(--w02);border-radius:var(--r);">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--gd2);border:1px solid var(--gd3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gd);flex-shrink:0;">1</div>
+            <div><div style="font-size:13px;font-weight:500;margin-bottom:2px;">Recebes confirmação imediata</div><div style="font-size:11px;color:var(--w4);">Email automático a confirmar a candidatura</div></div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;padding:.75rem;background:var(--s1);border:1px solid var(--w02);border-radius:var(--r);">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--gd2);border:1px solid var(--gd3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gd);flex-shrink:0;">2</div>
+            <div><div style="font-size:13px;font-weight:500;margin-bottom:2px;">Chamada de qualificação (24h)</div><div style="font-size:11px;color:var(--w4);">30 min para alinhar objectivos e perfil</div></div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start;padding:.75rem;background:var(--s1);border:1px solid var(--w02);border-radius:var(--r);">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--gd2);border:1px solid var(--gd3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gd);flex-shrink:0;">3</div>
+            <div><div style="font-size:13px;font-weight:500;margin-bottom:2px;">Acesso imediato após confirmação</div><div style="font-size:11px;color:var(--w4);">Grupo Telegram + primeiro sinal em 24h</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--s1);border:1px solid var(--gd3);border-radius:var(--r);padding:1.25rem;">
+        <div style="font-size:12px;font-weight:600;color:var(--gd);margin-bottom:.75rem;">💎 Contacto directo</div>
+        <div style="font-size:13px;color:var(--w4);margin-bottom:.5rem;">Preferes falar primeiro? Entra em contacto directamente:</div>
+        <div style="font-size:13px;color:var(--w);margin-bottom:.25rem;">📧 <a href="mailto:activoinvesting@gmail.com" style="color:var(--gr);">activoinvesting@gmail.com</a></div>
+        <div style="font-size:13px;color:var(--w);">📸 <a href="https://instagram.com/activo.investing" target="_blank" style="color:var(--gr);">@activo.investing</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<div class="cta-final" style="margin-bottom:3rem;">
+  <div class="cta-title">Não deixes o mercado<br/>trabalhar sem <em>ti.</em></div>
+  <div class="cta-sub">Mais de 18 anos de experiência. Metodologia comprovada. Gestão de risco rigorosa. O mercado americano abre todos os dias — com ou sem ti.</div>
+  <div class="cta-btns">
+    <a href="#contacto-vip" class="btn-vip btn-gr" style="padding:14px 32px;font-size:14px;">✦ Entrar na Mentoria VIP — €497/mês</a>
+    <a href="#contacto-vip" class="btn-vip btn-gd" style="padding:14px 32px;font-size:14px;">💎 Licença Diamante — €997/mês</a>
+  </div>
+  <div class="cta-trust">
+    <div class="ct-item"><span>✓</span>Garantia de devolução</div>
+    <div class="ct-item"><span>✓</span>Capital sempre na tua conta</div>
+    <div class="ct-item"><span>✓</span>Cancelas quando quiseres</div>
+    <div class="ct-item"><span>✓</span>+18 anos de experiência</div>
+  </div>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">Activo<b>.</b> <span style="font-size:10px;color:var(--gd);font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-left:6px;background:var(--gd2);border:1px solid var(--gd3);padding:2px 8px;border-radius:4px;">VIP</span></div>
+  <div class="f-links">
+    <a href="#assessor">O Assessor</a>
+    <a href="#planos-detalhe">Planos</a>
+    <a href="#faq-vip">FAQ</a>
+    <a href="#contacto-vip">Candidatura</a>
+    <a href="activo-site-v5.html">Site principal</a>
+  </div>
+  <div class="f-copy">© 2026 Activo. VIP · <a href="mailto:activoinvesting@gmail.com">activoinvesting@gmail.com</a></div>
+</footer>
+
+<!-- STICKY CTA -->
+<div class="sticky-cta" id="stickyCta">
+  <div class="sc-left">
+    <div class="sc-label">Acesso exclusivo · Vagas limitadas</div>
+    <div class="sc-price">VIP €497 · Diamante €997</div>
+  </div>
+  <div class="sc-btns">
+    <a href="#contacto-vip" class="sc-btn" style="background:var(--gr);color:#000;">✦ VIP →</a>
+    <a href="#contacto-vip" class="sc-btn" style="background:var(--gd);color:#000;">💎 Diamante →</a>
+  </div>
+</div>
+
+<script>
+/* TICKER */
+const TK=[
+  {n:'S&P 500',v:'5.580',c:'-0.24',u:false},{n:'DOW',v:'41.985',c:'-0.96',u:false},
+  {n:'NASDAQ',v:'17.322',c:'-2.01',u:false},{n:'OURO',v:'4.495',c:'+0.82',u:true},
+  {n:'PETRÓLEO',v:'88,40',c:'+4.00',u:true},{n:'NVIDIA',v:'892',c:'+3.20',u:true},
+  {n:'APPLE',v:'212',c:'-0.80',u:false},{n:'EUR/USD',v:'1,0821',c:'-0.15',u:false},
+  {n:'PRATA',v:'33,12',c:'+0.44',u:true},{n:'BITCOIN',v:'68.420',c:'-1.20',u:false},
+];
+const th=TK.map(m=>{const u=m.u||m.c[0]==='+';return`<div class="tki"><span style="width:4px;height:4px;border-radius:50%;background:${u?'#00ff94':'#ff4444'};display:inline-block"></span><span class="tki-n">${m.n}</span><span class="tki-v">${m.v}</span><span class="tki-c ${u?'up':'dn'}">${u?'▲':'▼'}${m.c}%</span></div>`;}).join('');
+document.getElementById('tk').innerHTML=th+th;
+
+/* FAQ */
+function tfq(el){const o=el.classList.contains('op');document.querySelectorAll('.fq').forEach(f=>f.classList.remove('op'));if(!o)el.classList.add('op');}
+
+/* FORMULÁRIO */
+function sendApp(){
+  const n=document.getElementById('vName').value;
+  const e=document.getElementById('vEmail').value;
+  const p=document.getElementById('vPlan').value;
+  if(!n||!e||!p){alert('Por favor preenche nome, email e plano de interesse.');return;}
+  if(!e.includes('@')){alert('Introduz um email válido.');return;}
+  const btn=document.querySelector('[onclick="sendApp()"]');
+  btn.textContent='Candidatura enviada ✓';btn.style.background='#00c47a';
+  ['vName','vEmail','vPhone','vMsg'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('vPlan').value='';document.getElementById('vCapital').value='';
+  setTimeout(()=>{btn.textContent='Enviar candidatura →';btn.style.background='var(--gd)';},5000);
+}
+
+/* STICKY CTA */
+window.addEventListener('scroll',()=>{
+  const sticky=document.getElementById('stickyCta');
+  if(window.scrollY>600)sticky.classList.add('show');
+  else sticky.classList.remove('show');
+});
+
+/* INPUT FOCUS STYLES */
+document.querySelectorAll('input,select,textarea').forEach(el=>{
+  el.addEventListener('focus',()=>el.style.borderColor='var(--gd)');
+  el.addEventListener('blur',()=>el.style.borderColor='var(--w05)');
+});
+</script>
+</body>
+</html>
